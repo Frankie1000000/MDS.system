@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metro Driving School — Your Request</title>
+  <link rel="stylesheet" href="request.css" />
+  <style>
+    /* ── Extra: single-year display ─────────────────────── */
+    .year-display {
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--bg-field);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .year-display .year-note {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    /* ── Avatar fallback colour ─────────────────────────── */
+    .student-avatar { background: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <div class="form-card">
+
+      <!-- ── Learner Header (populated from session) ────── -->
+      <div class="student-header">
+        <div class="student-avatar" id="learner-avatar">??</div>
+        <div class="student-info">
+          <span class="student-id"     id="learner-regnum">—</span>
+          <span class="student-name"   id="learner-fullname">—</span>
+          <span class="student-campus" id="learner-branch">—</span>
+        </div>
+      </div>
+
+      <div class="form-section">
+
+        <!-- Request Type -->
+        <div class="field-row">
+          <label class="field-label" for="reqType">Request Type</label>
+          <div class="select-wrap">
+            <select id="reqType">
+              <option value="">Select Request Type</option>
+              <option value="exam">Exam rescheduling</option>
+              <option value="fieldwork">Fieldwork rescheduling</option>
+              <option value="additional">Additional course</option>
+              <option value="dropping">Dropping of course</option>
+            </select>
+            <span class="select-arrow">&#8964;</span>
+          </div>
+        </div>
+
+        <!-- Course Duration — single year, start & end month only -->
+        <div class="field-row">
+          <label class="field-label">Course Duration</label>
+          <div class="duration-grid">
+
+            <!-- Starting month -->
+            <div class="duration-block">
+              <span class="duration-sublabel">Starting</span>
+              <div class="select-wrap">
+                <select id="startMonth">
+                  <option value="">Month</option>
+                  <option>January</option><option>February</option><option>March</option>
+                  <option>April</option><option>May</option><option>June</option>
+                  <option>July</option><option>August</option><option>September</option>
+                  <option>October</option><option>November</option><option>December</option>
+                </select>
+                <span class="select-arrow">&#8964;</span>
+              </div>
+            </div>
+
+            <div class="duration-divider">&#8594;</div>
+
+            <!-- Ending month -->
+            <div class="duration-block">
+              <span class="duration-sublabel">Ending</span>
+              <div class="select-wrap">
+                <select id="endMonth">
+                  <option value="">Month</option>
+                  <option>January</option><option>February</option><option>March</option>
+                  <option>April</option><option>May</option><option>June</option>
+                  <option>July</option><option>August</option><option>September</option>
+                  <option>October</option><option>November</option><option>December</option>
+                </select>
+                <span class="select-arrow">&#8964;</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Single shared year display (course < 1 year, same year) -->
+          <div class="year-display" id="year-display">
+            <span id="year-value">—</span>
+            <span class="year-note">(Course year — auto-set from registration)</span>
+          </div>
+        </div>
+
+        <!-- Open modal button -->
+        <div class="field-row centered">
+          <button class="btn-primary" id="openModalBtn">
+            <span class="btn-icon">&#9998;</span> Type Your Request
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Modal ───────────────────────────────────────────── -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Your Request</h2>
+        <button class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-meta" id="modalMeta"></div>
+
+      <div class="modal-body">
+        <textarea
+          id="reqText"
+          rows="5"
+          placeholder="Describe your request in detail here…"></textarea>
+        <div class="char-count"><span id="charCount">0</span> characters</div>
+      </div>
+
+      <div class="status-msg success" id="savedNote">&#10003; Draft saved successfully.</div>
+      <div class="status-msg sent"    id="sentMsg">&#10003; Request submitted! You will receive a confirmation shortly.</div>
+
+      <div class="modal-actions">
+        <button class="btn-save" id="saveBtn"><span>&#128190;</span> Save draft</button>
+        <button class="btn-send" id="sendBtn">Confirm &amp; send &#10148;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="request.js"></script>
+</body>
+</html>

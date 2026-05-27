@@ -1,0 +1,216 @@
+/* ============================================================
+   METRO DRIVING SCHOOL — info.css
+   ============================================================ */
+
+/* ── Header ─────────────────────────────────────────────────── */
+.dash-header {
+  background-color: #003366;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+}
+.dash-header-title {
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+.header-links {
+  display: flex;
+  gap: 8px;
+}
+.header-links a {
+  color: #cce0ff;
+  font-size: 11px;
+  font-weight: bold;
+  text-decoration: none;
+  border: 1px solid #6699cc;
+  padding: 2px 10px;
+}
+.header-links a:hover { background: #cce0ff; color: #003366; }
+
+/* ── Main wrapper ───────────────────────────────────────────── */
+.dash-main {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  background: #d6d6d6;
+  min-height: calc(100vh - 34px);
+  font-family: Tahoma, Verdana, Geneva, sans-serif;
+  font-size: 12px;
+}
+
+/* ── Fieldset boxes ─────────────────────────────────────────── */
+.db-fieldset {
+  width: 100%;
+  max-width: 700px;
+  border: 1px solid #999;
+  background: #f8f8f8;
+  padding: 6px 10px 12px;
+}
+.db-legend {
+  font-size: 11px;
+  font-weight: bold;
+  color: #222;
+  padding: 0 5px;
+  background: #f8f8f8;
+}
+
+/* ── Grid table ─────────────────────────────────────────────── */
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4px;
+  font-size: 11px;
+}
+.db-table td {
+  border: 1px solid #ccc;
+  padding: 4px 7px;
+  vertical-align: middle;
+}
+col.col-lbl { width: 170px; }
+col.col-v1  { width: 160px; }
+col.col-v2  { min-width: 120px; }
+
+/* Personal info table header row */
+.piu-head td { background: #003366; color: #fff; font-weight: bold; text-align: center; padding: 4px 7px; }
+.piu-hcell   { text-align: center !important; }
+
+.db-label {
+  text-align: right;
+  font-weight: bold;
+  color: #111;
+  background: #f0f0f0;
+  white-space: nowrap;
+}
+.db-val {
+  color: #003399;
+  font-weight: bold;
+  background: #fff;
+}
+
+/* span tag for reg no — styled like a badge */
+.regno-badge {
+  font-family:Tahoma, Verdana, Geneva, sans-serif;
+  letter-spacing: 1px;
+  color: #003366;
+  font-weight: bold;
+}
+
+.db-input-cell {
+  background: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* inputs */
+.db-table input[type="text"],
+.db-table input[type="email"],
+.db-table input[type="tel"],
+.db-table input[type="password"] {
+  width: 210px;
+  padding: 2px 5px;
+  border: 1px solid #999;
+  font-size: 11px;
+  font-family: Tahoma, Verdana, sans-serif;
+  background: #fff;
+  outline: none;
+}
+.db-table input:focus { border-color: #003366; background: #eef4ff; }
+
+.db-hint {
+  font-size: 10px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.db-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+/* button row */
+.db-btn-cell {
+  text-align: center;
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  padding: 5px;
+}
+.db-btn {
+  background: #e8e8e8;
+  border: 1px solid #999;
+  padding: 3px 16px;
+  font-size: 11px;
+  font-family: Tahoma, Verdana, sans-serif;
+  cursor: pointer;
+  color: #111;
+  margin: 2px;
+}
+.db-btn:hover  { background: #d0d8f0; border-color: #003366; color: #003366; }
+.db-btn:active { background: #b8c8e8; }
+.db-btn:disabled { background: #ccc; color: #888; cursor: not-allowed; }
+
+.confirm-btn {
+  background: #003366;
+  color: #fff;
+  border-color: #001f44;
+  font-weight: bold;
+}
+.confirm-btn:hover { background: #004499; color: #fff; }
+
+/* ── Status messages ────────────────────────────────────────── */
+.db-status {
+  margin-top: 8px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 1.5;
+  border-radius: 1px;
+}
+.db-status.info    { background: #e8f0ff; border: 1px solid #003399; color: #003399; }
+.db-status.success { background: #e6ffe6; border: 1px solid #009900; color: #006600; }
+.db-status.error   { background: #ffe6e6; border: 1px solid #cc0000; color: #cc0000; }
+.db-status.warn    { background: #fffbe6; border: 1px solid #cc9900; color: #886600; }
+
+/* ── Note ───────────────────────────────────────────────────── */
+.db-note {
+  font-size: 10px;
+  color: #444;
+  margin-top: 8px;
+  padding: 5px 8px;
+  background: #fffbe6;
+  border-left: 3px solid #cc9900;
+  line-height: 1.6;
+}
+
+/* ── Step badges ─────────────────────────────────────────────── */
+.step-badge {
+  display: inline-block;
+  background: #003366;
+  color: #fff;
+  font-size: 9px;
+  font-weight: bold;
+  width: 14px;
+  height: 14px;
+  line-height: 14px;
+  text-align: center;
+  border-radius: 50%;
+  margin-right: 3px;
+  vertical-align: middle;
+}
+
+/* pw match hints */
+.hint-ok  { color: #006600; font-weight: bold; font-size: 10px; }
+.hint-err { color: #cc0000; font-weight: bold; font-size: 10px; }
+
+/* ── Utility ────────────────────────────────────────────────── */
+.hidden { display: none !important; }

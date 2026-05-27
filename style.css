@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Tahoma&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Tahoma, Verdana, Geneva, sans-serif;
+  font-size: 12px;
+  background-color:#d6d6d6;;
+  color: #000;
+}
+
+/* ── TOP NAVIGATION ─────────────────────────────────────────── */
+.top-nav {
+  background-color: #003366;
+  width: 100%;
+  display: block;
+  position: relative;
+  z-index: 100;
+}
+
+.top-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 4px;
+  margin: 0;
+}
+
+.top-nav ul li {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.top-nav ul li a {
+  display: block;
+  padding: 6px 10px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.top-nav ul li a:hover,
+.top-nav ul li a.active {
+  background-color: #cce0ff;
+  color: #003366;
+}
+
+/* ── SUB NAVIGATION ─────────────────────────────────────────── */
+.sub-nav {
+  background-color: #f0f0f0;
+  border-bottom: 1px solid #aaa;
+  width: 100%;
+  display: block;
+  position: relative;
+  z-index: 99;
+}
+
+.sub-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 2px 6px;
+  gap: 2px;
+  margin: 0;
+}
+
+.sub-nav ul li {
+  display: block;
+}
+
+.sub-nav ul li a {
+  display: block;
+  padding: 3px 8px;
+  color: #003399;
+  text-decoration: underline;
+  font-size: 11px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.sub-nav ul li a:hover {
+  color: #cc0000;
+  background-color: #e0eaff;
+}
+
+/* ── MAIN CONTENT ───────────────────────────────────────────── */
+.main-content {
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ── FORM BOX ───────────────────────────────────────────────── */
+.form-box {
+  width: 100%;
+  max-width: 760px;
+  border: 1px solid #999;
+  background-color: #f8f8f8;
+  padding: 6px 10px 10px;
+  position: relative;
+}
+
+.form-box-title {
+  position: absolute;
+  top: -9px;
+  left: 10px;
+  background-color: #f8f8f8;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #333;
+  white-space: nowrap;
+}
+
+/* ── FORM TABLE ─────────────────────────────────────────────── */
+.form-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.form-table thead tr th {
+  background-color: #003366;
+  color: #ffffff;
+  text-align: center;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+}
+
+.form-table tbody tr {
+  border-bottom: 1px solid #ddd;
+}
+
+.form-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.label-cell {
+  width: 180px;
+  padding: 6px 10px 6px 4px;
+  font-weight: bold;
+  font-size: 11px;
+  vertical-align: middle;
+  white-space: nowrap;
+  color: #111;
+}
+
+.input-cell {
+  padding: 5px 6px;
+  vertical-align: top;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.input-cell input[type="text"],
+.input-cell input[type="password"],
+.input-cell input[type="email"],
+.input-cell input[type="tel"] {
+  width: 200px;
+  padding: 3px 5px;
+  border: 1px solid #999;
+  background-color: #fff;
+  font-size: 11px;
+  font-family: Tahoma, Verdana, sans-serif;
+  outline: none;
+}
+
+.input-cell input[type="text"]:focus,
+.input-cell input[type="password"]:focus,
+.input-cell input[type="email"]:focus,
+.input-cell input[type="tel"]:focus {
+  border-color: #003366;
+  background-color: #eef4ff;
+}
+
+.input-cell select {
+  width: 210px;
+  padding: 3px 5px;
+  border: 1px solid #999;
+  background-color: #fff;
+  font-size: 11px;
+  font-family: Tahoma, Verdana, sans-serif;
+  outline: none;
+  cursor: pointer;
+}
+
+.input-cell select:focus {
+  border-color: #003366;
+  background-color: #eef4ff;
+}
+
+.hint-ok  { color: #006600; font-weight: bold; font-size: 10px; }
+.hint-err { color: #cc0000; font-weight: bold; font-size: 10px; }
+
+.hint {
+  font-size: 10px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.hint em {
+  font-style: italic;
+  font-weight: bold;
+  color: #000;
+}
+
+.btn-cell {
+  text-align: center;
+  padding: 6px 0;
+}
+
+/* ── BUTTONS ────────────────────────────────────────────────── */
+.btn-login,
+.btn-generate {
+  background-color: #e8e8e8;
+  border: 1px solid #999;
+  padding: 3px 18px;
+  font-size: 11px;
+  font-family: Tahoma, Verdana, sans-serif;
+  cursor: pointer;
+  color: #111;
+}
+
+.btn-login:hover,
+.btn-generate:hover {
+  background-color: #d0d8f0;
+  border-color: #003366;
+  color: #003366;
+}
+
+.btn-login:active,
+.btn-generate:active {
+  background-color: #b8c8e8;
+}
+
+/* ── NOTES SECTION ──────────────────────────────────────────── */
+.note {
+  font-size: 11px;
+  margin-top: 10px;
+  color: #222;
+}
+
+.note-list {
+  list-style: none;
+  margin-top: 4px;
+  padding-left: 30px;
+}
+
+.note-list li {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #222;
+}
+
+/* ── APPLICANTS BOX ─────────────────────────────────────────── */
+.applicants-box {
+  max-width: 760px;
+}
+
+/* ── RESPONSIVE TWEAKS ──────────────────────────────────────── */
+@media (max-width: 600px) {
+  .top-nav ul li a {
+    padding: 5px 6px;
+    font-size: 10px;
+  }
+
+  .input-cell {
+    flex-direction: column;
+  }
+
+  .input-cell input[type="text"],
+  .input-cell input[type="password"] {
+    width: 100%;
+  }
+
+  .label-cell {
+    width: auto;
+  }
+}

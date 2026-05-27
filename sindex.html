@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Metro Driving School</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      background: #d9e4f0;
+      color: #111;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav.top-nav {
+      background: #1a3a5c;
+      border-bottom: 2px solid #f0a500;
+    }
+    nav.top-nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+    }
+    nav.top-nav ul li a {
+      display: block;
+      padding: 9px 14px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      transition: background .15s;
+    }
+    nav.top-nav ul li a:hover,
+    nav.top-nav ul li a.active {
+      background: #f0a500;
+      color: #1a3a5c;
+    }
+    nav.signout-bar {
+      background: #16324f;
+      padding: 0;
+    }
+    nav.signout-bar ul {
+      list-style: none;
+      display: flex;
+    }
+    nav.signout-bar ul li a {
+      display: block;
+      padding: 7px 14px;
+      color: #cde;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: color .15s;
+    }
+    nav.signout-bar ul li a:hover { color: #f0a500; }
+
+    /* ── MAIN ── */
+    main.main-content {
+      max-width: 980px;
+      margin: 30px auto;
+      padding: 0 10px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* ── FORM BOX ── */
+    .form-box {
+      background: #fff;
+      border: 1px solid #b0bec5;
+      border-radius: 3px;
+      padding: 0;
+      min-width: 280px;
+      max-width: 370px;
+      flex: 1 1 280px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,.12);
+    }
+    .form-box-title {
+      background: #1a3a5c;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      letter-spacing: .3px;
+    }
+    .form-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .form-table thead th {
+      background: #e8eff6;
+      color: #1a3a5c;
+      font-weight: 700;
+      padding: 7px 10px;
+      text-align: center;
+      font-size: 12px;
+      border-bottom: 1px solid #c5d5e5;
+    }
+    .form-table tbody tr { border-bottom: 1px solid #edf1f5; }
+    .label-cell {
+      padding: 8px 10px;
+      white-space: nowrap;
+      font-weight: 600;
+      color: #2c4a6e;
+      vertical-align: middle;
+      width: 38%;
+    }
+    .input-cell { padding: 6px 10px; vertical-align: top; }
+    .input-cell input,
+    .input-cell select {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid #aabbd0;
+      border-radius: 2px;
+      font-size: 12px;
+      background: #f7fafd;
+      outline: none;
+      transition: border-color .15s;
+    }
+    .input-cell input:focus,
+    .input-cell select:focus { border-color: #1a3a5c; background: #fff; }
+    .hint {
+      display: block;
+      font-size: 10px;
+      color: #7a99b8;
+      margin-top: 3px;
+    }
+    .btn-cell {
+      text-align: center;
+      padding: 10px;
+    }
+    .btn-login, .btn-generate {
+      padding: 7px 28px;
+      border: none;
+      border-radius: 2px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+      letter-spacing: .3px;
+    }
+    .btn-login { background: #1a3a5c; color: #fff; }
+    .btn-login:hover { background: #f0a500; color: #1a3a5c; }
+    .btn-generate { background: #2e7d32; color: #fff; }
+    .btn-generate:hover { background: #1b5e20; transform: translateY(-1px); }
+
+    .note { font-size: 11px; color: #555; padding: 8px 12px 2px; }
+    .note-list {
+      list-style: none;
+      font-size: 11px;
+      color: #555;
+      padding: 2px 18px 10px;
+    }
+    .note-list li { margin-bottom: 2px; }
+
+    /* ── ERROR MSG ── */
+    .error-msg {
+      color: #c62828;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      padding: 4px;
+      display: none;
+    }
+
+    /* ═══════════════════════════════════════
+       DASHBOARD (shown after login)
+    ═══════════════════════════════════════ */
+    #dashboard-view { display: none; }
+    #login-view { display: block; }
+
+    .dash-container {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 14px;
+    }
+
+    /* learner info bar */
+    .learner-info-bar {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a3a5c;
+      padding: 10px 0 6px;
+      letter-spacing: .2px;
+    }
+    .learner-info-bar span.branch {
+      margin-left: 30px;
+      color: #555;
+      font-weight: 400;
+    }
+
+    /* welcome banner */
+    .welcome-banner {
+      background: linear-gradient(135deg, #1a3a5c 0%, #2e6da4 100%);
+      color: #fff;
+      border-radius: 4px;
+      padding: 14px 20px;
+      margin: 10px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(26,58,92,.25);
+    }
+    .welcome-banner .welcome-icon {
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+    .welcome-banner h2 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .welcome-banner p {
+      font-size: 12px;
+      opacity: .88;
+      line-height: 1.5;
+    }
+
+    /* notices table */
+    .notices-wrapper {
+      border: 1px solid #b0bec5;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 1px 1px 5px rgba(0,0,0,.1);
+    }
+    .notices-title {
+      background: #1a3a5c;
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+      padding: 9px;
+      font-size: 13px;
+      letter-spacing: .3px;
+    }
+    .notices-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    .notices-table thead tr {
+      background: #e8eff6;
+    }
+    .notices-table thead th {
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1a3a5c;
+      border: 1px solid #cdd9e5;
+    }
+    .notices-table tbody tr {
+      border-bottom: 1px solid #e5edf4;
+      transition: background .12s;
+    }
+    .notices-table tbody tr:hover { background: #f4f8fc; }
+    .notices-table tbody td {
+      padding: 9px 10px;
+      font-size: 12px;
+      color: #333;
+      border: 1px solid #e0e8f0;
+      vertical-align: top;
+    }
+    .notices-table td.num { text-align: center; width: 34px; color: #888; }
+    .notices-table td.flag { text-align: center; width: 40px; }
+    .flag-dot {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .flag-info    { background: #1976d2; }
+    .flag-warning { background: #f9a825; }
+    .flag-urgent  { background: #c62828; }
+    .flag-success { background: #2e7d32; }
+    .flag-new     { background: #6a1b9a; }
+
+    .notice-subject { font-weight: 600; color: #1a3a5c; }
+    .notice-desc { color: #444; margin-top: 3px; font-size: 11.5px; }
+
+    /* footer */
+    .dash-footer {
+      text-align: center;
+      padding: 18px 0 10px;
+      font-size: 11px;
+      color: #777;
+    }
+    .dash-footer a { color: #1a3a5c; text-decoration: none; }
+    .dash-footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     LOGIN VIEW
+══════════════════════════════════ -->
+<div id="login-view">
+
+  <nav class="top-nav">
+    <ul>
+      <li><a href="sindex.html" class="active">HOME</a></li>
+      <li><a href="#" onclick="guardedNav(event,'info.html')">INFORMATION UPDATE</a></li>
+      <li><a href="#" onclick="guardedNav(event,'fee.html')">FEES</a></li>
+      <li><a href="#" onclick="guardedNav(event,'exam.html')">EXAM REGISTRATION</a></li>
+      <li><a href="#" onclick="guardedNav(event,'fieldwork.html')">FIELDWORK</a></li>
+      <li><a href="#" onclick="guardedNav(event,'request.html')"> YOUR REQUEST</a></li>
+     
+    </ul>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- Learner Login -->
+    <section class="form-box">
+      <div class="form-box-title">Learner Login</div>
+      <table class="form-table">
+        <thead>
+          <tr><th colspan="2">Registered Learner</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="label-cell">Learner Reg. Number:</td>
+            <td class="input-cell">
+              <input type="text" id="login-regnum" placeholder="e.g. MDS/2024/00123" />
+              <span class="hint">Type your Learner Reg. Number</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-cell">Password:</td>
+            <td class="input-cell">
+              <input type="password" id="login-password" placeholder="••••••••" />
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" class="btn-cell">
+              <div class="error-msg" id="login-error">Invalid credentials. Please try again.</div>
+              <button class="btn-login" onclick="doLogin()">Login</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Note:</strong> Digits and Letters in your Learner Reg. Number.</p>
+      <ul class="note-list">
+        <li>» <strong>Digit</strong> 0 (Zero) and <strong>NOT</strong> letter O</li>
+        <li>» <strong>Letter</strong> I and <strong>NOT</strong> Digit 1 (One)</li>
+      </ul>
+    </section>
+
+    <!-- New Learner Registration -->
+    <section class="form-box applicants-box">
+      <div class="form-box-title">Applicants / New Learners</div>
+      <table class="form-table">
+        <thead>
+          <tr><th colspan="2">New Learner Registration</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="label-cell">Full Name:</td>
+            <td class="input-cell">
+              <input type="text" id="reg-fullname" placeholder="e.g. John Doe" />
+              <span class="hint">Enter your full legal name as it appears on your ID</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-cell">ID / Passport No:</td>
+            <td class="input-cell">
+              <input type="text" id="reg-idno" placeholder="e.g. 12345678" />
+              <span class="hint">National ID or Passport number (no spaces)</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-cell">Email Address:</td>
+            <td class="input-cell">
+              <input type="email" id="reg-email" placeholder="e.g. john@email.com" />
+              <span class="hint">A valid email address for correspondence</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-cell">Contact No:</td>
+            <td class="input-cell">
+              <input type="tel" id="reg-contact" placeholder="e.g. 07... 0R 01..." />
+              <span class="hint">Mobile or telephone number (without spaces)</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-cell">Course Code:</td>
+            <td class="input-cell">
+              <select id="reg-course">
+                <option value="">-- Select Course --</option>
+                <option value="MDS-B">MDS-B &nbsp; Class B — Motor Vehicle (Light)</option>
+                <option value="MDS-C">MDS-C &nbsp; Class C — Motor Vehicle (Heavy)</option>
+                <option value="MDS-A">MDS-A &nbsp; Class A — Motorcycle</option>
+                <option value="MDS-EB">MDS-EB &nbsp; Class EB — Code 8 Learner</option>
+                <option value="MDS-EC">MDS-EC &nbsp; Class EC — Code 10 / 14 Heavy Vehicle</option>
+              </select>
+              <span class="hint">Select the driving licence code you are registering for</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-cell">Create Password:</td>
+            <td class="input-cell">
+              <input type="password" id="reg-password" placeholder="Min. 8 characters" />
+              <span class="hint">At least 8 characters; mix letters and numbers</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-cell">Confirm Password:</td>
+            <td class="input-cell">
+              <input type="password" id="reg-confirm" placeholder="Re-enter password" />
+              <span class="hint" id="pw-match-msg">&nbsp;</span>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" class="btn-cell">
+              <div class="error-msg" id="reg-error">&nbsp;</div>
+              <button class="btn-generate" id="btn-register" onclick="doRegister()">Register</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div><!-- end #login-view -->
+
+
+<!-- ══════════════════════════════════
+     DASHBOARD VIEW (after login)
+══════════════════════════════════ -->
+<div id="dashboard-view">
+
+  <nav class="top-nav">
+    <ul>
+      <li><a href="sindex.html" class="active">HOME</a></li>
+      <li><a href="info.html">INFORMATION UPDATE</a></li>
+      <li><a href="fee.html">FEES</a></li>
+      <li><a href="exam.html">EXAM REGISTRATION</a></li>
+      <li><a href="fieldwork.html">FIELDWORK</a></li>
+      <li><a href="request.html">YOUR REQUEST</a></li>
+
+    </ul>
+  </nav>
+  <nav class="signout-bar">
+    <ul>
+      <li><a href="#" onclick="doSignOut()">LOG OUT</a></li>
+    </ul>
+  </nav>
+
+  <div class="dash-container">
+
+    <!-- Learner info bar -->
+    <div class="learner-info-bar">
+      <span id="dash-regnum">MDS/2026/00000</span>
+      &nbsp;&nbsp;<strong id="dash-name">LEARNER NAME</strong>
+      <span class="branch" id="dash-branch">Nairobi CBD  (Main) </span>
+    </div>
+
+    <!-- Welcome message -->
+    <div class="welcome-banner">
+      <div class="welcome-icon">🚗</div>
+      <div>
+        <h2>Welcome back, <span id="dash-firstname">Learner</span>!</h2>
+        <p>
+          We're glad to have you at <strong>Metro Driving School</strong>. Stay up to date with
+          the latest notices below. Remember to check your scheduled lessons, keep your documents
+          ready, and drive safe on every practice session. Good luck on your journey to the road!
+        </p>
+      </div>
+    </div>
+
+    <!-- Current Notices / Events table -->
+    <div class="notices-wrapper">
+      <div class="notices-title">Current Notices / Events</div>
+      <table class="notices-table">
+        <thead>
+          <tr>
+            <th style="width:34px;">#</th>
+            <th>Subject</th>
+            <th style="width:40px;">Flag</th>
+            <th style="width:100px;">Date</th>
+            <th>Notice / Event</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">1</td>
+            <td><div class="notice-subject">Theory Exam – May Session</div></td>
+            <td class="flag"><span class="flag-dot flag-urgent" title="Urgent"></span></td>
+            <td>19-May-2026</td>
+            <td>
+              The theory/highway code exam for all registered learners is scheduled for
+              <strong>28 May 2026</strong> at the Main Campus (Nairobi), 8:00 AM.
+              Bring your admission slip and a valid ID. Latecomers will <strong>not</strong> be admitted.
+            </td>
+          </tr>
+          <tr>
+            <td class="num">2</td>
+            <td><div class="notice-subject">Defensive Driving Workshop</div></td>
+            <td class="flag"><span class="flag-dot flag-info" title="Information"></span></td>
+            <td>15-May-2026</td>
+            <td>
+              A free <strong>Defensive Driving &amp; Road Safety Workshop</strong> will be held on
+              <strong>24 May 2026</strong> in the school hall from 10:00 AM – 1:00 PM.
+              Open to all learners. Topics include hazard perception, safe following distances,
+              and wet-weather driving tips.
+            </td>
+          </tr>
+          <tr>
+            <td class="num">3</td>
+            <td><div class="notice-subject">Practical Lesson Rescheduling – June</div></td>
+            <td class="flag"><span class="flag-dot flag-warning" title="Notice"></span></td>
+            <td>12-May-2026</td>
+            <td>
+              Due to public holiday adjustments, practical lessons originally booked for
+              <strong>1–3 June 2026</strong> have been moved to <strong>5–7 June 2026</strong>.
+              Affected learners will receive individual SMS reminders. Contact the registrar
+              if you have a conflict.
+            </td>
+          </tr>
+          <tr>
+            <td class="num">4</td>
+            <td><div class="notice-subject">Fee Payment Deadline – June Intake</div></td>
+            <td class="flag"><span class="flag-dot flag-new" title="New"></span></td>
+            <td>10-May-2026</td>
+            <td>
+              All June intake learners must clear outstanding fees by <strong>30 May 2026</strong>
+              to secure their slot. Payments can be made via M-Pesa Paybill
+              <strong>123456</strong> (Account: your Reg. Number) or in person at the
+              finance desk. A receipt must be presented before fieldwork commences.
+            </td>
+          </tr>
+          <tr>
+            <td class="num">5</td>
+            <td><div class="notice-subject">Road Test / K-Drive Slot Booking Open</div></td>
+            <td class="flag"><span class="flag-dot flag-success" title="Open"></span></td>
+            <td>08-May-2026</td>
+            <td>
+              Booking for <strong>NTSA K-Drive road test slots</strong> is now open for learners
+              who have completed all practical hours. Log in to the NTSA portal or visit the
+              school's exam desk to reserve your preferred date. Slots are limited — book early
+              to avoid delays in licensing.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="dash-footer">
+      <a href="#">About Us</a> &nbsp;·&nbsp;
+      &copy; 2026 <a href="#">Metro Driving School</a> &nbsp;·&nbsp; Hosted by <a href="#">MDS ICT Services</a>
+    </div>
+
+  </div>
+</div><!-- end #dashboard-view -->
+
+
+<script>
+  /* ─────────────────────────────────────────
+     Simple in-page auth using sessionStorage
+     (Replace with real backend calls as needed)
+  ───────────────────────────────────────── */
+
+  const STORAGE_KEY   = 'mds learners';   // registered users store
+  const SESSION_KEY   = 'mds session';    // active session
+
+  // ── Helpers ──────────────────────────────
+  function getLearners() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  }
+  function saveLearners(obj) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+  }
+  function getSession() {
+    return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+  }
+  function setSession(data) {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(data));
+  }
+  function clearSession() {
+    sessionStorage.removeItem(SESSION_KEY);
+  }
+
+  // ── REGISTER ─────────────────────────────
+  function doRegister() {
+    const fullname = document.getElementById('reg-fullname').value.trim();
+    const idno     = document.getElementById('reg-idno').value.trim();
+    const email    = document.getElementById('reg-email').value.trim();
+    const contact  = document.getElementById('reg-contact').value.trim();
+    const course   = document.getElementById('reg-course').value;
+    const password = document.getElementById('reg-password').value;
+    const confirm  = document.getElementById('reg-confirm').value;
+    const errEl    = document.getElementById('reg-error');
+
+    errEl.style.display = 'none';
+
+    if (!fullname || !idno || !email || !contact || !course || !password || !confirm) {
+      showErr(errEl, 'Please fill in all fields before registering.'); return;
+    }
+    if (password.length < 8) {
+      showErr(errEl, 'Password must be at least 8 characters.'); return;
+    }
+    if (password !== confirm) {
+      showErr(errEl, 'Passwords do not match.'); return;
+    }
+
+    const learners = getLearners();
+
+    // Check duplicate ID
+    const duplicate = Object.values(learners).find(l => l.idno === idno);
+    if (duplicate) {
+      showErr(errEl, 'An account with this ID/Passport already exists. Please login.'); return;
+    }
+
+    // Generate a temporary reg number placeholder — final one issued in dashboard.html
+    const tempRegNum = 'TEMP-' + Date.now();
+
+    learners[tempRegNum] = { regnum: tempRegNum, fullname, idno, email, contact, course, password, pending: true };
+    saveLearners(learners);
+
+    // Save session so dashboard.html can read learner details
+    setSession({ regnum: tempRegNum, fullname, idno, email, contact, course, pending: true });
+
+    alert(
+      'Personal details saved successfully!\n\n' +
+      'You will now be taken to the Registration Dashboard to:\n' +
+      '  1. Select your preferred branch\n' +
+      '  2. Pay the KES 2,500 registration fee\n' +
+      '  3. Generate your official Learner Registration Number\n\n' +
+      'Please complete all steps to finish your registration.'
+    );
+
+    // ── Redirect to dashboard to complete registration ──
+    window.location.href = 'dashboard.html';
+  }
+
+  // ── LOGIN ─────────────────────────────────
+  function doLogin() {
+    const regnum   = document.getElementById('login-regnum').value.trim().toUpperCase();
+    const password = document.getElementById('login-password').value;
+    const errEl    = document.getElementById('login-error');
+
+    errEl.style.display = 'none';
+
+    if (!regnum || !password) {
+      showErr(errEl, 'Please enter your Reg. Number and Password.'); return;
+    }
+
+    const learners = getLearners();
+
+    // Find user by their final reg number OR temp key
+    let user = learners[regnum];
+
+    // Also search by finalRegNo in case the record was re-keyed
+    if (!user) {
+      user = Object.values(learners).find(l => l.finalRegNo === regnum);
+    }
+
+    if (!user || user.password !== password) {
+      showErr(errEl, 'Invalid Reg. Number or Password. Please try again.'); return;
+    }
+
+    loginUser({ regnum: user.finalRegNo || user.regnum, fullname: user.fullname, course: user.course });
+  }
+
+  function loginUser(session) {
+    setSession(session);
+    showDashboard(session);
+  }
+
+  // ── SIGN OUT ──────────────────────────────
+  function doSignOut() {
+    clearSession();
+    document.getElementById('dashboard-view').style.display = 'none';
+    document.getElementById('login-view').style.display     = 'block';
+    document.getElementById('login-regnum').value   = '';
+    document.getElementById('login-password').value = '';
+  }
+
+  // ── SHOW DASHBOARD ────────────────────────
+  function showDashboard(session) {
+    document.getElementById('login-view').style.display     = 'none';
+    document.getElementById('dashboard-view').style.display = 'block';
+
+    const firstname = session.fullname.split(' ')[0];
+    const branch    = branchFromCourse(session.course);
+
+    document.getElementById('dash-regnum').textContent    = session.regnum;
+    document.getElementById('dash-name').textContent      = session.fullname.toUpperCase();
+    document.getElementById('dash-branch').textContent    = branch;
+    document.getElementById('dash-firstname').textContent = firstname;
+  }
+
+  function branchFromCourse(course) {
+    const map = {
+      'MDS-B':  'Nairobi , Main',
+      'MDS-C':  'Nairobi , Heavy Vehicle Campus (Industrial)',
+      'MDS-A':  'Nairobi , Motorcycle Unit (Westlands)',
+      'MDS-EB': 'Nairobi , Main',
+      'MDS-EC': 'Nairobi , Heavy Vehicle Campus (Industrial)',
+    };
+    return map[course] || 'Nairobi, Main';
+  }
+
+  // ── GUARDED NAV ───────────────────────────
+  function guardedNav(event, page) {
+    event.preventDefault();
+    if (!getSession()) {
+      alert('Access Denied: Please log in or register first to access this page.');
+    } else {
+      window.location.href = page;
+    }
+  }
+
+  // ── PASSWORD MATCH FEEDBACK ───────────────
+  document.addEventListener('DOMContentLoaded', function () {
+    const confirmEl = document.getElementById('reg-confirm');
+    const msgEl     = document.getElementById('pw-match-msg');
+    if (confirmEl) {
+      confirmEl.addEventListener('input', function () {
+        const pw = document.getElementById('reg-password').value;
+        if (!this.value) { msgEl.textContent = '\u00a0'; msgEl.style.color = ''; return; }
+        if (this.value === pw) {
+          msgEl.textContent = '✔ Passwords match';
+          msgEl.style.color = '#2e7d32';
+        } else {
+          msgEl.textContent = '✘ Passwords do not match';
+          msgEl.style.color = '#c62828';
+        }
+      });
+    }
+
+    // ── Auto-restore session on page load ──
+    const session = getSession();
+    if (session && !session.pending) {
+      showDashboard(session);
+    }
+  });
+
+  // ── Utility ───────────────────────────────
+  function showErr(el, msg) {
+    el.textContent   = msg;
+    el.style.display = 'block';
+  }
+</script>
+
+</body>
+</html>

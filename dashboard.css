@@ -1,0 +1,260 @@
+.dash-header {
+  background-color: #003366;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  width: 100%;
+}
+.dash-header-title {
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+.dash-signout {
+  color: #cce0ff;
+  font-size: 11px;
+  font-weight: bold;
+  text-decoration: none;
+  border: 1px solid #6699cc;
+  padding: 2px 10px;
+}
+.dash-signout:hover { background: #cce0ff; color: #003366; }
+
+/* ── Main wrapper ───────────────────────────────────────────── */
+.dash-main {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  background: #d6d6d6;
+  min-height: calc(100vh - 34px);
+}
+
+/* ── Fieldset boxes (matching image border style) ───────────── */
+.db-fieldset {
+  width: 100%;
+  max-width: 700px;
+  border: 1px solid #999;
+  background: #f8f8f8;
+  padding: 6px 10px 12px;
+  position: relative;
+}
+.db-legend {
+  font-size: 11px;
+  font-weight: bold;
+  color: #222;
+  padding: 0 5px;
+  background: #f8f8f8;
+}
+
+/* ── Grid table ─────────────────────────────────────────────── */
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4px;
+  font-size: 11px;
+}
+.db-table td {
+  border: 1px solid #ccc;
+  padding: 4px 7px;
+  vertical-align: middle;
+}
+col.col-label { width: 160px; }
+col.col-val   { min-width: 120px; }
+
+.db-label {
+  text-align: right;
+  font-weight: bold;
+  color: #111;
+  background: #f0f0f0;
+  white-space: nowrap;
+}
+.db-val {
+  color: #003399;
+  font-weight: bold;
+  background: #fff;
+}
+.db-input-cell {
+  background: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* inputs inside table */
+.db-table input[type="tel"],
+.db-table input[type="text"] {
+  width: 180px;
+  padding: 2px 5px;
+  border: 1px solid #999;
+  font-size: 11px;
+  font-family: Tahoma, Verdana, sans-serif;
+  background: #fff;
+  outline: none;
+}
+.db-table input:focus { border-color: #003366; background: #eef4ff; }
+
+.db-table select {
+  width: 220px;
+  padding: 2px 5px;
+  border: 1px solid #999;
+  font-size: 11px;
+  font-family: Tahoma, Verdana, sans-serif;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+}
+.db-table select:focus { border-color: #003366; }
+
+.db-hint {
+  font-size: 10px;
+  color: #555;
+  line-height: 1.4;
+}
+
+.db-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  margin-right: 12px;
+}
+.db-radio em { font-size: 10px; color: #555; }
+
+/* button row */
+.db-btn-cell {
+  text-align: center;
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  padding: 5px;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.db-btn {
+  background: #e8e8e8;
+  border: 1px solid #999;
+  padding: 3px 16px;
+  font-size: 11px;
+  font-family: Tahoma, Verdana, sans-serif;
+  cursor: pointer;
+  color: #111;
+}
+.db-btn:hover  { background: #d0d8f0; border-color: #003366; color: #003366; }
+.db-btn:active { background: #b8c8e8; }
+
+.pay-btn {
+  background: #006600;
+  color: #fff;
+  border-color: #004400;
+  font-weight: bold;
+}
+.pay-btn:hover  { background: #008800; color: #fff; border-color: #003300; }
+.pay-btn:active { background: #004400; }
+.pay-btn:disabled { background: #aaa; border-color: #888; cursor: not-allowed; color: #eee; }
+
+.gen-btn {
+  background: #003366;
+  color: #fff;
+  border-color: #001f44;
+  font-weight: bold;
+}
+.gen-btn:hover  { background: #004499; color: #fff; }
+.gen-btn:disabled { background: #aaa; border-color: #888; cursor: not-allowed; }
+
+/* ── Note ───────────────────────────────────────────────────── */
+.db-note {
+  font-size: 10px;
+  color: #444;
+  margin-top: 8px;
+  padding: 5px 8px;
+  background: #fffbe6;
+  border-left: 3px solid #cc9900;
+  line-height: 1.6;
+}
+
+/* ── Payment panel ──────────────────────────────────────────── */
+.pay-panel {
+  margin-top: 10px;
+  border-top: 1px dashed #aaa;
+  padding-top: 8px;
+}
+.pay-panel-title {
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #003366;
+  background: #e6f0ff;
+  border: 1px solid #99b8e0;
+  padding: 5px 10px;
+  margin-bottom: 8px;
+}
+
+/* ── Status messages ────────────────────────────────────────── */
+.db-status {
+  margin-top: 8px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+.db-status.info    { background: #e8f0ff; border: 1px solid #003399; color: #003399; }
+.db-status.success { background: #e6ffe6; border: 1px solid #009900; color: #006600; }
+.db-status.error   { background: #ffe6e6; border: 1px solid #cc0000; color: #cc0000; }
+
+/* ── Reg No section lock ────────────────────────────────────── */
+.regno-fieldset {
+  position: relative;
+}
+.db-lock {
+  font-size: 11px;
+  font-weight: bold;
+  color: #666;
+  background: #ececec;
+  border: 1px dashed #bbb;
+  padding: 6px 12px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+.db-lock.hidden { display: none; }
+
+/* disabled state for the whole section */
+.regno-fieldset.locked .db-table {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ── Reg No display ─────────────────────────────────────────── */
+.regno-display {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #e8f0ff;
+  border: 1px solid #003399;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.regno-label { font-size: 11px; font-weight: bold; color: #333; }
+.regno-value {
+  font-size: 14px;
+  font-weight: bold;
+  color: #003366;
+  letter-spacing: 1.5px;
+  font-family: Courier New, monospace;
+}
+.db-copy-btn {
+  background: #e8e8e8;
+  border: 1px solid #999;
+  padding: 2px 7px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.db-copy-btn:hover { background: #d0d8f0; border-color: #003366; }
+
+/* ── Utility ────────────────────────────────────────────────── */
+.hidden { display: none !important; }

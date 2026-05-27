@@ -1,0 +1,17 @@
+const express=require('express');
+const cors=require('cors');
+const dotenv=require('dotenv');
+const connectDB=require('./config/db');
+dotenv.config();
+connectDB();
+const app=express();
+app.use(cors());
+app.use(express.json());
+app.use('/api/auth',require('./routes/authRoutes'));
+app.use('/api/dashboard',require('./routes/dashboardRoutes'));
+app.use('/api/fees',require('./routes/feeRoutes'));
+app.use('/api/exams',require('./routes/examRoutes'));
+app.use('/api/fieldwork',require('./routes/fieldworkRoutes'));
+app.use('/api/info',require('./routes/infoRoutes'));
+app.use('/api/requests',require('./routes/requestRoutes'));
+app.listen(process.env.PORT||5000);

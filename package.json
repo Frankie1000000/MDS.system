@@ -1,0 +1,1 @@
+{"name":"metro-backend","dependencies":{"express":"^5.1.0","mongoose":"^8.0.0","cors":"^2.8.5","dotenv":"^17.0.0","bcryptjs":"^3.0.2"}}

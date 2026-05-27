@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Metro Driving School — INFORMATION UPDATE</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="info.css"/>
+</head>
+<body>
+ 
+  <header class="dash-header">
+    <div class="dash-header-title">METRO DRIVING SCHOOL &mdash; INFORMATION UPDATE</div>
+    <div class="header-links">
+      <a href="sindex.html">BACK</a>
+    </div>
+  </header>
+ 
+  <main class="dash-main">
+ 
+    <!-- ═══════════════════════════════════════════════════════
+         BOX 1 — PERSONAL INFORMATION
+    ════════════════════════════════════════════════════════ -->
+    <fieldset class="db-fieldset">
+      <legend class="db-legend">Personal Information Update</legend>
+ 
+      <table class="db-table piu-table">
+        <colgroup>
+          <col class="col-lbl">
+          <col class="col-v1">
+          <col class="col-lbl">
+          <col class="col-v2">
+        </colgroup>
+        <thead>
+          <tr class="piu-head">
+            <td></td>
+            <td class="piu-hcell">First Name</td>
+            <td class="piu-hcell">Last Name</td>
+            <td></td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="db-label">Current :</td>
+            <td class="db-val" id="p-firstname">—</td>
+            <td class="db-val" id="p-lastname">—</td>
+            <td class="db-val"></td>
+          </tr>
+          <tr>
+            <td class="db-label">ID / Passport No :</td>
+            <td class="db-val" id="p-idno" colspan="2">—</td>
+            <td class="db-val"></td>
+          </tr>
+          <tr>
+            <td class="db-label">Course Code :</td>
+            <td class="db-val" id="p-course" colspan="2">—</td>
+            <td class="db-val"></td>
+          </tr>
+          <tr>
+            <td class="db-label">Reg. No :</td>
+            <td class="db-val regno-badge" id="p-regno" colspan="2">—</td>
+            <td class="db-val"></td>
+          </tr>
+          <tr>
+            <td class="db-label">Branch :</td>
+            <td class="db-val" id="p-branch" colspan="2">—</td>
+            <td class="db-val"></td>
+          </tr>
+          <tr>
+            <td class="db-label">Contact No :</td>
+            <td class="db-val" id="p-contact" colspan="2">—</td>
+            <td class="db-val"></td>
+          </tr>
+          <tr>
+            <td class="db-label">Email :</td>
+            <td class="db-val" id="p-email" colspan="2">—</td>
+            <td class="db-val"></td>
+          </tr>
+        </tbody>
+      </table>
+ 
+      <div class="db-note">
+        <strong>Note :</strong><br>
+        Successfully saved Personal Details can ONLY be changed by the Metro Driving School admissions office.
+        Use the sections below to update your Email, Contact Number or Password.
+      </div>
+    </fieldset>
+ 
+    <!-- ═══════════════════════════════════════════════════════
+         BOX 2 — CHANGE EMAIL
+         Flow: Current Email → New Email → Send Code to NEW email
+               → Enter Code → Confirm
+    ════════════════════════════════════════════════════════ -->
+    <fieldset class="db-fieldset" id="box-email">
+      <legend class="db-legend">Change Email Address</legend>
+ 
+      <table class="db-table">
+        <colgroup><col class="col-lbl"><col></colgroup>
+        <tbody>
+ 
+          <!-- STEP 1: current email (always visible) -->
+          <tr>
+            <td class="db-label">
+              <span class="step-badge">1</span> Current Email :
+            </td>
+            <td class="db-input-cell">
+              <input type="email" id="email-current" placeholder="Enter your currently registered email"/>
+              <span class="db-hint">Must match the email address in our system</span>
+            </td>
+          </tr>
+ 
+          <!-- STEP 2: new email (revealed after current verified) -->
+          <tr id="email-new-row" class="hidden">
+            <td class="db-label">
+              <span class="step-badge">2</span> New Email :
+            </td>
+            <td class="db-input-cell">
+              <input type="email" id="email-new" placeholder="Enter your new email address"/>
+              <span class="db-hint">A verification code will be sent to this new email</span>
+            </td>
+          </tr>
+ 
+          <!-- STEP 2b: send code button row (revealed with step 2) -->
+          <tr id="email-send-row" class="hidden">
+            <td colspan="2" class="db-btn-cell">
+              <button class="db-btn" id="btn-email-send">Send Verification Code to New Email</button>
+            </td>
+          </tr>
+ 
+          <!-- STEP 3: code entry (revealed after code sent) -->
+          <tr id="email-code-row" class="hidden">
+            <td class="db-label">
+              <span class="step-badge">3</span> Verification Code :
+            </td>
+            <td class="db-input-cell">
+              <input type="text" id="email-code" placeholder="Enter 6-digit code sent to your NEW email" maxlength="6"/>
+              <span class="db-hint" id="email-code-hint">Check your new email inbox for the code</span>
+            </td>
+          </tr>
+ 
+          <!-- action buttons -->
+          <tr>
+            <td colspan="2" class="db-btn-cell">
+              <button class="db-btn" id="btn-email-verify">Verify Current Email</button>
+              <button class="db-btn confirm-btn hidden" id="btn-email-confirm">Confirm Email Change</button>
+            </td>
+          </tr>
+ 
+        </tbody>
+      </table>
+      <div id="email-status" class="db-status hidden"></div>
+    </fieldset>
+ 
+    <!-- ═══════════════════════════════════════════════════════
+         BOX 3 — CHANGE CONTACT NUMBER
+         Flow: Current No → New No → Send Code to NEW number
+               → Enter Code → Confirm
+    ════════════════════════════════════════════════════════ -->
+    <fieldset class="db-fieldset" id="box-contact">
+      <legend class="db-legend">Change Contact Number</legend>
+ 
+      <table class="db-table">
+        <colgroup><col class="col-lbl"><col></colgroup>
+        <tbody>
+ 
+          <!-- STEP 1 -->
+          <tr>
+            <td class="db-label">
+              <span class="step-badge">1</span> Current Contact No :
+            </td>
+            <td class="db-input-cell">
+              <input type="tel" id="contact-current" placeholder="Enter your currently registered contact number"/>
+              <span class="db-hint">Must match the number in our system</span>
+            </td>
+          </tr>
+ 
+          <!-- STEP 2 -->
+          <tr id="contact-new-row" class="hidden">
+            <td class="db-label">
+              <span class="step-badge">2</span> New Contact No :
+            </td>
+            <td class="db-input-cell">
+              <input type="tel" id="contact-new" placeholder="Enter your new contact number"/>
+              <span class="db-hint">A verification code will be sent via SMS to this new number</span>
+            </td>
+          </tr>
+ 
+          <!-- STEP 2b: send code button -->
+          <tr id="contact-send-row" class="hidden">
+            <td colspan="2" class="db-btn-cell">
+              <button class="db-btn" id="btn-contact-send">Send Verification Code to New Number</button>
+            </td>
+          </tr>
+ 
+          <!-- STEP 3 -->
+          <tr id="contact-code-row" class="hidden">
+            <td class="db-label">
+              <span class="step-badge">3</span> Verification Code :
+            </td>
+            <td class="db-input-cell">
+              <input type="text" id="contact-code" placeholder="Enter 6-digit code sent to your NEW number" maxlength="6"/>
+              <span class="db-hint" id="contact-code-hint">Check your new number's SMS inbox for the code</span>
+            </td>
+          </tr>
+ 
+          <!-- action buttons -->
+          <tr>
+            <td colspan="2" class="db-btn-cell">
+              <button class="db-btn" id="btn-contact-verify">Verify Current Number</button>
+              <button class="db-btn confirm-btn hidden" id="btn-contact-confirm">Confirm Contact Change</button>
+            </td>
+          </tr>
+ 
+        </tbody>
+      </table>
+      <div id="contact-status" class="db-status hidden"></div>
+    </fieldset>
+ 
+    <!-- ═══════════════════════════════════════════════════════
+         BOX 4 — CHANGE PASSWORD
+         Flow: Choose channel → New Password → Confirm Password
+               → Send Code → Enter Code (LAST) → Confirm
+    ════════════════════════════════════════════════════════ -->
+    <fieldset class="db-fieldset" id="box-password">
+      <legend class="db-legend">Change Password</legend>
+ 
+      <table class="db-table">
+        <colgroup><col class="col-lbl"><col></colgroup>
+        <tbody>
+ 
+          <!-- STEP 1: choose channel -->
+          <tr>
+            <td class="db-label">
+              <span class="step-badge">1</span> Send Code Via :
+            </td>
+            <td class="db-input-cell">
+              <label class="db-radio"><input type="radio" name="pw-send" value="email" checked/> Email</label>
+              <label class="db-radio"><input type="radio" name="pw-send" value="sms"/> SMS</label>
+              <span class="db-hint">Code sent to your registered email or contact number</span>
+            </td>
+          </tr>
+ 
+          <!-- STEP 2: new password -->
+          <tr>
+            <td class="db-label">
+              <span class="step-badge">2</span> New Password :
+            </td>
+            <td class="db-input-cell">
+              <input type="password" id="pw-new" placeholder="Minimum 8 characters"/>
+              <span class="db-hint">At least 8 characters; mix letters and numbers</span>
+            </td>
+          </tr>
+ 
+          <!-- STEP 3: confirm password -->
+          <tr>
+            <td class="db-label">
+              <span class="step-badge">3</span> Confirm Password :
+            </td>
+            <td class="db-input-cell">
+              <input type="password" id="pw-confirm" placeholder="Re-enter new password"/>
+              <span class="db-hint" id="pw-match-hint">&nbsp;</span>
+            </td>
+          </tr>
+ 
+          <!-- STEP 3b: send code button -->
+          <tr>
+            <td colspan="2" class="db-btn-cell">
+              <button class="db-btn" id="btn-pw-send">Send Verification Code</button>
+            </td>
+          </tr>
+ 
+          <!-- STEP 4: verification code (LAST — revealed after code sent) -->
+          <tr id="pw-code-row" class="hidden">
+            <td class="db-label">
+              <span class="step-badge">4</span> Verification Code :
+            </td>
+            <td class="db-input-cell">
+              <input type="text" id="pw-code" placeholder="Enter 6-digit code" maxlength="6"/>
+              <span class="db-hint" id="pw-code-hint">Enter the code sent to your registered channel</span>
+            </td>
+          </tr>
+ 
+          <!-- confirm button (revealed with code row) -->
+          <tr id="pw-confirm-btn-row" class="hidden">
+            <td colspan="2" class="db-btn-cell">
+              <button class="db-btn confirm-btn" id="btn-pw-confirm">Confirm Password Change</button>
+            </td>
+          </tr>
+ 
+        </tbody>
+      </table>
+      <div id="pw-status" class="db-status hidden"></div>
+    </fieldset>
+ 
+  </main>
+ 
+  <script src="mds store.js"></script>
+  <script src="info.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Metro Driving School — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- Dashboard Header -->
+  <header class="dash-header">
+    <div class="dash-header-title">REGISTRATION &amp; REG NO GENERATION DASHBOARD</div>
+    <a href="sindex.html" class="dash-signout">Back</a>
+  </header>
+
+  <main class="dash-main">
+
+    <!-- BOX 1 — PERSONAL INFORMATION -->
+    <fieldset class="db-fieldset">
+      <legend class="db-legend">Personal Information</legend>
+      <table class="db-table">
+        <colgroup>
+          <col class="col-label"><col class="col-val">
+          <col class="col-label"><col class="col-val">
+        </colgroup>
+        <tbody>
+          <tr>
+            <td class="db-label">Full Name :</td>
+            <td class="db-val" id="d-fullname" colspan="3">—</td>
+          </tr>
+          <tr>
+            <td class="db-label">ID / Passport No :</td>
+            <td class="db-val" id="d-idno">—</td>
+            <td class="db-label">Course :</td>
+            <td class="db-val" id="d-course">—</td>
+          </tr>
+          <tr>
+            <td class="db-label">Contact No :</td>
+            <td class="db-val" id="d-contact">—</td>
+            <td class="db-label">Email :</td>
+            <td class="db-val" id="d-email">—</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="db-note">
+        <strong>Note :</strong><br>
+        Successfully saved Personal Details can ONLY be changed by the Metro Driving School admissions office.
+      </div>
+    </fieldset>
+
+    <!-- BOX 2 — SELECT BRANCH + PAYMENT -->
+    <fieldset class="db-fieldset branch-fieldset">
+      <legend class="db-legend">Select Metro DSch Branch</legend>
+      <table class="db-table">
+        <colgroup><col class="col-label"><col></colgroup>
+        <tbody>
+          <tr>
+            <td class="db-label">Preferred Branch :</td>
+            <td class="db-input-cell">
+              <select id="branch-select">
+                <option value="">-- Select Branch --</option>
+                <option value="Nairobi CBD">Nairobi CBD</option>
+                <option value="Westlands">Westlands</option>
+                <option value="Mombasa Road">Mombasa Road</option>
+                <option value="Thika Road">Thika Road</option>
+                <option value="Kisumu">Kisumu</option>
+                <option value="Nakuru">Nakuru</option>
+                <option value="Eldoret">Eldoret</option>
+                <option value="Mombasa">Mombasa</option>
+              </select>
+              <span class="db-hint">Select the Metro Driving School branch nearest to you</span>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" class="db-btn-cell">
+              <button class="db-btn" id="btn-confirm-branch">Confirm Branch</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Payment panel — revealed after branch confirmed -->
+      <div id="payment-panel" class="pay-panel hidden">
+        <div class="pay-panel-title">
+          Mandatory Registration Fee &mdash; <strong>KES 2,500</strong>
+        </div>
+        <table class="db-table">
+          <colgroup><col class="col-label"><col></colgroup>
+          <tbody>
+            <tr>
+              <td class="db-label">Payment Method :</td>
+              <td class="db-input-cell">
+                <label class="db-radio"><input type="radio" name="pay-method" value="mpesa" checked /> M-Pesa STK Push</label>
+                <label class="db-radio"><input type="radio" name="pay-method" value="bank" /> Bank / Paybill</label>
+              </td>
+            </tr>
+            <tr id="mpesa-row">
+              <td class="db-label">M-Pesa No :</td>
+              <td class="db-input-cell">
+                <input type="tel" id="mpesa-no" placeholder="e.g. 0712345678" maxlength="12" />
+                <span class="db-hint">Enter the Safaricom number to receive the STK push</span>
+              </td>
+            </tr>
+            <tr id="bank-row" class="hidden">
+              <td class="db-label">Bank Ref. No :</td>
+              <td class="db-input-cell">
+                <input type="text" id="bank-ref" placeholder="Your bank payment reference" />
+                <span class="db-hint">Paybill: <strong>522522</strong> &nbsp;|&nbsp; Account: <strong>MDS2500</strong></span>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2" class="db-btn-cell">
+                <button class="db-btn pay-btn" id="btn-pay">Pay KES 2,500 Now</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div id="pay-status" class="db-status hidden"></div>
+      </div>
+    </fieldset>
+
+    <!-- BOX 3 — GENERATE REGISTRATION NUMBER (locked until paid) -->
+    <fieldset class="db-fieldset regno-fieldset" id="regno-fieldset">
+      <legend class="db-legend">Generate Registration Number</legend>
+
+      <div class="db-lock" id="db-lock">
+        🔒 &nbsp;Complete branch selection &amp; fee payment to unlock this section
+      </div>
+
+      <table class="db-table">
+        <colgroup><col class="col-label"><col></colgroup>
+        <tbody>
+          <tr>
+            <td class="db-label">Receive Reg. No via :</td>
+            <td class="db-input-cell">
+              <label class="db-radio"><input type="radio" name="recv-method" value="sms" checked /> SMS <em>(to registered Contact No.)</em></label>
+              <label class="db-radio"><input type="radio" name="recv-method" value="email" /> Email <em>(to registered Email)</em></label>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" class="db-btn-cell">
+              <button class="db-btn gen-btn" id="btn-gen-regno">Generate &amp; Send Registration Number</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div id="regno-display" class="regno-display hidden">
+        <span class="regno-label">Your Registration Number :</span>
+        <span class="regno-value" id="regno-value"></span>
+        <button class="db-copy-btn" id="btn-copy" title="Copy">&#10697;</button>
+      </div>
+
+      <div id="regno-status" class="db-status hidden"></div>
+    </fieldset>
+
+  </main>
+
+  <script src="mdsstore.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

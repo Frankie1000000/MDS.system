@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Registration — Metro Driving School</title>
+  <link rel="stylesheet" href="exam.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Make Payment button ── */
+    .pay-now-btn {
+      display: none; /* controlled by JS */
+      align-items: center; gap: 8px;
+      font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 13px; font-weight: 600;
+      padding: 10px 28px; border-radius: var(--rad-m);
+      border: 1px solid var(--ok-bd);
+      background: var(--ok-bg); color: var(--ok-txt);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      margin-left: 12px;
+      transition: background var(--tr), transform var(--tr);
+    }
+    .pay-now-btn:hover { background: #c8ead2; transform: translateY(-1px); }
+
+    /* ── Payment Modal ── */
+    .pay-modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(10,20,35,.45);
+      z-index: 200; align-items: center; justify-content: center;
+      backdrop-filter: blur(3px);
+    }
+    .pay-modal-overlay.open { display: flex; }
+    .pay-modal {
+      background: var(--surface); border-radius: var(--rad-l);
+      box-shadow: 0 8px 40px rgba(0,0,0,.22);
+      width: 100%; max-width: 480px; margin: 16px;
+      overflow: hidden; animation: fadeDown .25s ease both;
+    }
+    .pay-modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--accent); color: #fff;
+    }
+    .pay-modal-header h3 { font-size: 14px; font-weight: 600; }
+    .pay-modal-close {
+      background: none; border: none; color: rgba(255,255,255,.75);
+      font-size: 22px; line-height: 1; cursor: pointer;
+    }
+    .pay-modal-close:hover { color: #fff; }
+    .pay-modal-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .pay-form-group { display: flex; flex-direction: column; gap: 5px; }
+    .pay-form-group label {
+      font-size: 11px; font-weight: 600; color: var(--text-2);
+      text-transform: uppercase; letter-spacing: .06em;
+    }
+    .pay-form-input {
+      font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 13px;
+      padding: 8px 10px; border-radius: var(--rad-s);
+      border: 1px solid var(--border-md); background: var(--surface);
+      color: var(--text-1); width: 100%;
+      transition: border-color var(--tr);
+    }
+    .pay-form-input:focus { outline: none; border-color: var(--accent-mid); }
+    .pay-method-row { display: flex; gap: 20px; }
+    .pay-method-row label { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+    .pay-modal-footer {
+      display: flex; justify-content: flex-end; gap: 10px;
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .pay-cancel-btn {
+      font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 13px; font-weight: 500;
+      padding: 8px 20px; border-radius: var(--rad-s);
+      border: 1px solid var(--border-md); background: var(--surface);
+      color: var(--text-2); cursor: pointer;
+    }
+    .pay-cancel-btn:hover { background: var(--bg); }
+    .pay-submit-btn {
+      font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 13px; font-weight: 600;
+      padding: 8px 22px; border-radius: var(--rad-s);
+      border: none; background: var(--accent); color: #fff;
+      cursor: pointer; box-shadow: 0 2px 8px rgba(28,61,94,.3);
+      transition: background var(--tr), transform var(--tr);
+    }
+    .pay-submit-btn:hover { background: #14304D; transform: translateY(-1px); }
+    .pay-toast {
+      display: none; padding: 9px 14px;
+      border-radius: var(--rad-s); font-size: 12px; font-weight: 500;
+      margin: 0 20px 16px;
+    }
+    .pay-toast.show   { display: block; }
+    .pay-toast.ok-t   { background: var(--ok-bg);   color: var(--ok-txt);   border: 1px solid var(--ok-bd); }
+    .pay-toast.err-t  { background: var(--pend-bg); color: var(--pend-txt); border: 1px solid var(--pend-bd); }
+    .pay-toast.info-t { background: var(--accent-lt); color: var(--accent-txt); border: 1px solid rgba(28,61,94,.2); }
+    /* Per-course pay button inside fee-stmt-row */
+    .pay-course-btn {
+      font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 10px; font-weight: 600;
+      padding: 2px 8px; border-radius: var(--rad-s);
+      border: 1px solid var(--ok-bd); background: var(--ok-bg); color: var(--ok-txt);
+      cursor: pointer; margin-left: 6px;
+      transition: background .15s;
+    }
+    .pay-course-btn:hover { background: #c5e8ce; }
+  </style>
+</head>
+<body>
+
+  <div class="page-shell">
+
+    <!-- ── HEADER ── -->
+    <header class="page-header">
+      <div class="header-inner">
+        <button class="back-btn" onclick="goBack()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <div class="header-center">
+          <span class="school-name" id="school-name">Metro Driving School</span>
+          <span class="branch-name" id="branch-name">Main Branch</span>
+        </div>
+        <div class="page-label">Exam Registration</div>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- ── LEARNER CARD ── -->
+      <section class="learner-card">
+        <div class="learner-avatar" id="learner-avatar">JD</div>
+        <div class="learner-info">
+          <h1 class="learner-name" id="learner-name">—</h1>
+          <p class="learner-reg">
+            <span class="reg-label">Reg No</span>
+            <span class="reg-value empty" id="learner-reg">—</span>
+          </p>
+        </div>
+        <div class="learner-stats">
+          <div class="stat-item">
+            <span class="stat-val" id="stat-selected">0</span>
+            <span class="stat-lbl">Selected</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-val" id="stat-cleared">0</span>
+            <span class="stat-lbl">Cleared</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-val" id="stat-pending-stat">0</span>
+            <span class="stat-lbl">Pending</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TOOLBAR ── -->
+      <div class="table-toolbar">
+        <h2 class="toolbar-title">Course Modules</h2>
+        <div class="toolbar-actions">
+          <button class="tool-btn" onclick="selectAll()">Select all</button>
+          <button class="tool-btn" onclick="clearAll()">Clear all</button>
+        </div>
+      </div>
+
+      <!-- ── TABLE ── -->
+      <div class="table-wrapper">
+        <table class="reg-table">
+          <thead>
+            <tr>
+              <th class="col-mod">Select</th>
+              <th class="col-code">Code</th>
+              <th class="col-title">Title</th>
+              <th class="col-fee">Fee (KES)</th>
+              <th class="col-status">Reg Status</th>
+              <th class="col-exam">Exam Type</th>
+              <th class="col-tutor">Tutor</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- ── CONFIRM + MAKE PAYMENT BUTTONS ── -->
+      <div class="confirm-bar">
+        <button class="confirm-courses-btn" onclick="confirmSelected()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Confirm Selected Courses
+        </button>
+        <!-- Shown by JS only when balance > 0 after confirm -->
+        <button class="pay-now-btn" id="btn-make-payment" onclick="openPayModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Make Payment
+        </button>
+      </div>
+
+      <!-- ── FEE STATEMENT ── -->
+      <div class="fee-section">
+        <div class="fee-statement-box">
+          <div class="fee-stmt-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Fee Statement
+          </div>
+          <div class="fee-stmt-rows" id="fee-stmt-rows">
+            <div class="fee-stmt-empty">No courses confirmed yet. Select courses and click <em>Confirm Selected Courses</em>.</div>
+          </div>
+          <div class="fee-divider"></div>
+          <div class="fee-stmt-total-row">
+            <span>Total Course Fee</span>
+            <span class="fee-mono" id="fee-total-selected">KES 0</span>
+          </div>
+          <div class="fee-stmt-total-row">
+            <span>Amount Paid</span>
+            <span class="fee-mono" id="fee-total-paid">KES 0</span>
+          </div>
+        </div>
+
+        <div class="fee-balance-box" id="fee-balance-box">
+          <div class="balance-label">Fee Balance</div>
+          <div class="balance-amount" id="balance-amount">KES 0.00</div>
+          <div class="balance-tag" id="balance-tag">—</div>
+        </div>
+      </div>
+
+      <!-- ── REGISTER BUTTON ── -->
+      <div class="register-wrap">
+        <button class="register-btn" id="register-btn" onclick="registerCourses()" disabled>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Register
+        </button>
+      </div>
+      <div class="lock-notice show" id="lock-notice">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Register is available only when all selected courses show <strong style="margin:0 3px">Successful</strong> status.
+      </div>
+
+      <!-- ── TOAST ── -->
+      <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       MAKE PAYMENT MODAL
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="pay-modal-overlay" id="pay-modal-overlay" onclick="closePayModalOnBg(event)">
+    <div class="pay-modal">
+      <div class="pay-modal-header">
+        <h3>Make Course Fee Payment</h3>
+        <button class="pay-modal-close" onclick="closePayModal()">&times;</button>
+      </div>
+      <div class="pay-modal-body">
+
+        <!-- Course selector (populated by JS) -->
+        <div class="pay-form-group">
+          <label for="pay-course-select">Pay For Course</label>
+          <select id="pay-course-select" class="pay-form-input">
+            <option value="">— Pay outstanding balance for all selected —</option>
+          </select>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="pay-form-group">
+          <label>Payment Method</label>
+          <div class="pay-method-row">
+            <label>
+              <input type="radio" name="pay-method-m" value="mpesa" checked onchange="togglePayMethod()" />
+              M-Pesa STK Push
+            </label>
+            <label>
+              <input type="radio" name="pay-method-m" value="bank" onchange="togglePayMethod()" />
+              Bank Transfer
+            </label>
+          </div>
+        </div>
+
+        <!-- M-Pesa row -->
+        <div class="pay-form-group" id="pay-mpesa-row">
+          <label for="pay-mpesa-no">M-Pesa Number</label>
+          <input type="tel" id="pay-mpesa-no" class="pay-form-input" placeholder="07XXXXXXXX or 01XXXXXXXX" maxlength="12" />
+        </div>
+
+        <!-- Bank rows -->
+        <div id="pay-bank-row" style="display:none; flex-direction:column; gap:14px;">
+          <div class="pay-form-group">
+            <label for="pay-bank-name">Bank Name</label>
+            <input type="text" id="pay-bank-name" class="pay-form-input" placeholder="e.g. Equity Bank" />
+          </div>
+          <div class="pay-form-group">
+            <label for="pay-bank-acct">Account / Reference Number</label>
+            <input type="text" id="pay-bank-acct" class="pay-form-input" placeholder="e.g. 0123456789" />
+          </div>
+          <div style="font-size:11px;color:var(--text-3);">Paybill: <strong>247247</strong> &nbsp;|&nbsp; Account: <strong>MDS-EXAMS</strong></div>
+        </div>
+
+        <!-- Amount -->
+        <div class="pay-form-group">
+          <label for="pay-amount">Amount to Pay (KES)</label>
+          <input type="number" id="pay-amount" class="pay-form-input" placeholder="0.00" min="1" step="0.01" />
+        </div>
+
+      </div>
+
+      <!-- Toast inside modal -->
+      <div class="pay-toast" id="pay-toast"></div>
+
+      <div class="pay-modal-footer">
+        <button class="pay-cancel-btn" onclick="closePayModal()">Cancel</button>
+        <button class="pay-submit-btn" onclick="submitPayment()">Confirm Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="mds store.js"></script>
+  <script src="exam.js"></script>
+</body>
+</html>

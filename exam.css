@@ -1,0 +1,431 @@
+/* ===========================
+   Metro Driving School
+   Exam Registration — styles.css
+   =========================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-sans : 'DM Sans',  sans-serif;
+  --font-mono : 'DM Mono',  monospace;
+
+  --bg          : #F4F3EF;
+  --surface     : #FFFFFF;
+  --surface-2   : #F8F7F4;
+  --border      : rgba(0,0,0,0.09);
+  --border-md   : rgba(0,0,0,0.15);
+
+  --text-1      : #191917;
+  --text-2      : #585852;
+  --text-3      : #9B9B92;
+
+  --accent      : #1C3D5E;
+  --accent-lt   : #E5EFF8;
+  --accent-txt  : #0B2A45;
+  --accent-mid  : #2A6FAF;
+
+  --ok-bg  : #E7F5EB; --ok-txt  : #1A6432; --ok-bd  : #9FD3AF;
+  --pend-bg: #FEF3E1; --pend-txt: #7B4A08; --pend-bd: #F5C878;
+
+  --sel-bg : #EBF3FB; --sel-bd : #2A6FAF; --sel-txt: #0C3A6E;
+
+  --rad-s: 6px; --rad-m: 10px; --rad-l: 14px; --rad-xl: 20px;
+  --shadow: 0 1px 3px rgba(0,0,0,.07), 0 4px 16px rgba(0,0,0,.05);
+  --tr: .18s ease;
+}
+
+html { font-size: 12px; }
+body {
+  font-family: Tahoma, Verdana, Geneva, sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+/* ── Shell ── */
+.page-shell { max-width: 1080px; margin: 0 auto; padding: 0 16px 80px; }
+
+/* ── Header ── */
+.page-header { padding: 18px 0 0; margin-bottom: 26px; }
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  background-color: #1b1b50;
+  color: #FFFFFF;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: Tahoma, Verdana, Geneva, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--border-md);
+  border-radius: var(--rad-s);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background var(--tr), color var(--tr);
+}
+.back-btn:hover { background: var(--surface-2); color: var(--text-1); }
+
+.header-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  flex: 1;
+}
+.school-name { font-size: 15px; font-weight: 900; color: white; letter-spacing: 0.01em; }
+.branch-name { font-size: 11px; color: white ; text-transform: uppercase; letter-spacing: 0.07em; }
+.page-label  { font-size: 11px; font-weight: 600; color: white; text-transform: uppercase; letter-spacing: 0.07em; white-space: nowrap; }
+
+/* ── Learner card ── */
+.learner-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--surface);
+  background-color: rgb(14, 14, 66);
+  color: #EBF3FB;
+  border: 1px solid var(--border);
+  border-radius: var(--rad-xl);
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+  animation: fadeDown .4s ease both;
+}
+.learner-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--accent-lt);
+  color: var(--accent-txt);
+  font-family: Tahoma, Verdana, Geneva, sans-serif;
+  font-size: 16px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid rgba(28,61,94,.15);
+  flex-shrink: 0;
+}
+.learner-info { flex: 1; }
+.learner-name { font-size: 17px; font-weight: 800; margin-bottom: 3px; }
+.learner-reg  { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.reg-label {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .07em;
+  color: var(--text-3);
+}
+.reg-value { font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 12px; color: var(--text-2); }
+/* Reg No hidden/placeholder state — shown before first confirm */
+.reg-value.empty { color: var(--text-3); font-style: italic; font-family: Tahoma, Verdana, Geneva, sans-serif; }
+
+.learner-stats { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+.stat-item    { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.stat-val     { font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 14px; font-weight: 800; color: white; line-height: 1; }
+.stat-lbl     { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; }
+.stat-divider { width: 1px; height: 28px; background: var(--border-md); }
+
+/* ── Toolbar ── */
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.toolbar-title { font-size: 12px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .07em; }
+.toolbar-actions { display: flex; gap: 8px; }
+.tool-btn {
+  font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 12px; font-weight: 400;
+  padding: 5px 14px;
+  border-radius: var(--rad-s);
+  border: 1px solid var(--border-md);
+  background: var(--surface);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background var(--tr), color var(--tr);
+}
+.tool-btn:hover { background: var(--surface-2); color: var(--text-1); }
+
+/* ── Table ── */
+.table-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--rad-l);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+  animation: fadeDown .4s .06s ease both;
+}
+.reg-table { width: 100%; border-collapse: collapse; min-width: 780px; }
+
+.reg-table thead tr { background: var(--surface-2); }
+.reg-table th {
+  font-size: 11px; font-weight: 600; color: var(--text-3);
+  text-transform: uppercase; letter-spacing: .07em;
+  padding: 12px 14px; text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.reg-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-size: 13px;
+  color: var(--text-1);
+}
+.reg-table tbody tr:last-child td { border-bottom: none; }
+.reg-table tbody tr { transition: background var(--tr); }
+.reg-table tbody tr:hover td { background: rgba(28,61,94,.025); }
+.reg-table tbody tr.row-selected td { background: rgba(42,111,175,.05); }
+
+/* Col widths */
+.col-mod    { width: 70px; }
+.col-code   { width: 82px; }
+.col-title  { min-width: 195px; }
+.col-fee    { width: 88px; }
+.col-status { width: 118px; }
+.col-exam   { width: 120px; }
+.col-tutor  { width: 120px; }
+
+/* ── Select button ── */
+.sel-btn {
+  font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 11px; font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--rad-s);
+  border: 1px solid var(--border-md);
+  background: transparent; color: var(--text-2);
+  cursor: pointer; width: 100%;
+  transition: all var(--tr);
+}
+.sel-btn:hover    { border-color: var(--sel-bd); color: var(--sel-txt); background: var(--sel-bg); }
+.sel-btn.selected { background: var(--sel-bg); border-color: var(--sel-bd); color: var(--sel-txt); font-weight: 600; }
+
+/* ── Cells ── */
+.code-cell { font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 11.5px; color: var(--text-2); }
+.fee-cell  { font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 12px; text-align: right; }
+
+/* ── Status badge ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 500; padding: 4px 10px;
+  border-radius: 99px; white-space: nowrap;
+}
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.badge.success { background: var(--ok-bg);   color: var(--ok-txt);   border: 1px solid var(--ok-bd); }
+.badge.success .badge-dot { background: var(--ok-txt); }
+.badge.pending { background: var(--pend-bg); color: var(--pend-txt); border: 1px solid var(--pend-bd); }
+.badge.pending .badge-dot { background: var(--pend-txt); }
+/* Unconfirmed / neutral badge */
+.badge.empty { background: var(--surface-2); color: var(--text-3); border: 1px solid var(--border-md); }
+.badge.empty .badge-dot { background: var(--text-3); }
+
+/* ── Exam select ── */
+.exam-select {
+  font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 12px;
+  padding: 5px 26px 5px 8px;
+  border-radius: var(--rad-s);
+  border: 1px solid var(--border-md);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239B9B92' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 8px center;
+  color: var(--text-1); width: 100%; cursor: pointer;
+  appearance: none;
+  transition: border-color var(--tr);
+}
+.exam-select:focus { outline: none; border-color: var(--sel-bd); }
+
+/* ── Tutor input ── */
+.tutor-input {
+  font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 12px;
+  padding: 5px 8px;
+  border-radius: var(--rad-s);
+  border: 1px solid var(--border-md);
+  background: var(--surface); color: var(--text-1);
+  width: 100%;
+  transition: border-color var(--tr), background var(--tr);
+}
+.tutor-input::placeholder { color: var(--text-3); }
+.tutor-input:focus { outline: none; border-color: var(--sel-bd); background: var(--sel-bg); }
+
+/* ── Confirm bar ── */
+.confirm-bar { display: flex; justify-content: center; margin: 20px 0; }
+.confirm-courses-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 13px; font-weight: 500;
+  padding: 10px 28px;
+  border-radius: var(--rad-m);
+  border: 1px solid var(--border-md);
+  background: var(--surface); color: var(--text-1);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: background var(--tr), border-color var(--tr), transform var(--tr);
+}
+.confirm-courses-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--accent-mid);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* ── Fee section ── */
+.fee-section {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 28px;
+  animation: fadeDown .4s .12s ease both;
+}
+
+/* Fee statement box */
+.fee-statement-box {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--rad-l);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.fee-stmt-header {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 600;
+  color: var(--accent-txt);
+  background: var(--accent-lt);
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(28,61,94,.12);
+  letter-spacing: .02em;
+}
+.fee-stmt-rows { padding: 8px 0; min-height: 60px; }
+.fee-stmt-empty { font-size: 12px; color: var(--text-3); padding: 14px 16px; font-style: italic; }
+.fee-stmt-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 7px 16px;
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+.fee-stmt-row:last-child { border-bottom: none; }
+.fee-stmt-row .row-title { color: var(--text-2); flex: 1; }
+.fee-stmt-row .row-paid  { font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 12px; color: var(--ok-txt); }
+.fee-stmt-row .row-bal   { font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 12px; color: var(--pend-txt); font-weight: 500; }
+
+.fee-divider { height: 1px; background: var(--border-md); margin: 0 16px; }
+.fee-stmt-total-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 16px;
+  font-size: 12.5px; font-weight: 500;
+  color: var(--text-1);
+}
+.fee-mono { font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 13px; }
+
+/* Fee balance box */
+.fee-balance-box {
+  width: 160px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--rad-l);
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px;
+  padding: 22px 16px;
+  text-align: center;
+  flex-shrink: 0;
+  transition: border-color var(--tr), background var(--tr);
+}
+.fee-balance-box.ok   { border-color: var(--ok-bd);   background: var(--ok-bg); }
+.fee-balance-box.pend { border-color: var(--pend-bd); background: var(--pend-bg); }
+
+.balance-label {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .07em;
+  color: var(--text-3);
+}
+.balance-amount {
+  font-family: Tahoma, Verdana, Geneva, sans-serif;
+  font-size: 22px; font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.1;
+}
+.fee-balance-box.ok   .balance-amount { color: var(--ok-txt); }
+.fee-balance-box.pend .balance-amount { color: var(--pend-txt); }
+
+.balance-tag {
+  font-size: 11px; font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: rgba(0,0,0,.06);
+  color: var(--text-2);
+}
+.fee-balance-box.ok   .balance-tag { background: var(--ok-bd);   color: var(--ok-txt); }
+.fee-balance-box.pend .balance-tag { background: var(--pend-bd); color: var(--pend-txt); }
+
+/* ── Register button ── */
+.register-wrap { display: flex; justify-content: center; margin: 8px 0 24px; }
+.register-btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 14px; font-weight: 600;
+  padding: 13px 48px;
+  border-radius: var(--rad-m);
+  border: none;
+  background: var(--accent); color: #fff;
+  cursor: pointer;
+  letter-spacing: .02em;
+  box-shadow: 0 2px 10px rgba(28,61,94,.35);
+  transition: background var(--tr), transform var(--tr), box-shadow var(--tr), opacity var(--tr);
+}
+.register-btn:hover:not(:disabled) {
+  background: #14304D;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(28,61,94,.4);
+}
+.register-btn:active:not(:disabled) { transform: scale(.98); }
+/* Disabled / locked state */
+.register-btn:disabled {
+  background: #B0BEC8;
+  color: rgba(255,255,255,.7);
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: .72;
+}
+
+/* ── Lock notice ── */
+.lock-notice {
+  display: none;
+  align-items: center; justify-content: center; gap: 6px;
+  font-size: 11.5px; color: var(--text-3);
+  margin-top: -12px; margin-bottom: 18px;
+}
+.lock-notice.show { display: flex; }
+
+/* ── Toast ── */
+.toast {
+  margin-top: 12px;
+  padding: 13px 18px;
+  border-radius: var(--rad-m);
+  font-size: 13px;
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  animation: fadeDown .25s ease both;
+  line-height: 1.55;
+}
+.toast.show  { display: flex; }
+.toast.ok-t  { background: var(--ok-bg);   color: var(--ok-txt);   border: 1px solid var(--ok-bd); }
+.toast.err-t { background: var(--pend-bg); color: var(--pend-txt); border: 1px solid var(--pend-bd); }
+.toast svg   { flex-shrink: 0; margin-top: 1px; }
+
+/* ── Animations ── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 660px) {
+  .learner-card    { flex-wrap: wrap; gap: 14px; }
+  .learner-stats   { width: 100%; justify-content: center; }
+  .fee-section     { flex-direction: column; }
+  .fee-balance-box { width: 100%; padding: 18px; }
+  .register-btn    { width: 100%; justify-content: center; }
+}

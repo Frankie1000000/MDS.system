@@ -1,0 +1,14 @@
+<!-- ══════════════════════════════════════════════
+     MDS AUTH GUARD
+     Paste this <script> block as the FIRST script
+     inside <body> on every page EXCEPT sindex.html
+══════════════════════════════════════════════ -->
+<script>
+  (function() {
+    var session = sessionStorage.getItem('mds_session');
+    if (!session) {
+      alert('Access Denied: You must be logged in to view this page.');
+      window.location.replace('sindex.html');
+    }
+  })();
+</script>

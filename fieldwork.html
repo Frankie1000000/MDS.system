@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Metro Driving School — Fieldwork Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="fieldwork.css"/>
+  <script src="mds store.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SITE HEADER
+═══════════════════════════════════════ -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <div>
+      <div class="site-logo">METRO <span>DSch</span></div>
+      <div class="site-tagline">Excellence on Every Road</div>
+    </div>
+    <div class="header-right" style="display:flex;align-items:center;gap:14px;">
+      <a href="sindex.html"><button
+        onclick="history.back()"
+        title="Return to previous page"
+        style="
+          display:inline-flex;align-items:center;gap:6px;
+          font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;
+          color:#3182df;
+          border:1px solid rgba(201,162,51,.45);border-radius:6px;
+          background:transparent;
+          padding:6px 14px;cursor:pointer;letter-spacing:.03em;
+          transition:background .18s,border-color .18s,color .18s;
+        "
+        onmouseover="this.style.background='rgba(201,162,51,.12)';this.style.borderColor='#c9a233';"
+        onmouseout="this.style.background='transparent';this.style.borderColor='rgba(201,162,51,.45)';"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back
+      </button></a>
+      <span>Fieldwork Registration Portal</span>
+    </div>
+  </div>
+</header>
+<div class="page-band">
+  <div class="page-band-text">Practical Fieldwork Enrolment &amp; Compliance</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MAIN SHELL
+═══════════════════════════════════════ -->
+<div class="shell">
+
+  <!-- PROGRESS STEPS -->
+  <div class="progress-bar">
+    <div class="step">
+      <div class="step-dot active" id="step1-dot">1</div>
+      <div class="step-label active" id="step1-lbl">Fieldwork Selection</div>
+    </div>
+    <div class="step-line" id="line1"></div>
+    <div class="step">
+      <div class="step-dot" id="step2-dot">2</div>
+      <div class="step-label" id="step2-lbl">Confirmed</div>
+    </div>
+    <div class="step-line" id="line2"></div>
+    <div class="step">
+      <div class="step-dot" id="step3-dot">3</div>
+      <div class="step-label" id="step3-lbl">Fee Paid</div>
+    </div>
+    <div class="step-line" id="line3"></div>
+    <div class="step">
+      <div class="step-dot" id="step4-dot">4</div>
+      <div class="step-label" id="step4-lbl">Licence &amp; Register</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 1 — VEHICLE FIELDWORK TABLE
+  ═══════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-head-title">Step 1 — Select Fieldwork Vehicles &amp; Options</span>
+      <span class="section-head-badge" id="step1-badge">Active</span>
+    </div>
+
+    <div class="tbl-wrap">
+      <table id="fieldwork-table">
+        <thead>
+          <tr>
+            <th style="width:32px">#</th>
+            <th style="width:78px">Vehicle<br>Code</th>
+            <th style="width:108px">Plate Number</th>
+            <th style="width:115px">Session</th>
+            <th style="width:108px">Fieldwork<br>Duration</th>
+            <th style="width:128px">Road Type</th>
+            <th style="min-width:168px">
+              Route
+              <small style="font-weight:400;text-transform:none;letter-spacing:0;font-size:9px">
+                (Start — Stage — Final)
+              </small>
+            </th>
+            <th class="c" style="width:70px">Cumul&shy;ative</th>
+            <th style="width:110px">Tutor</th>
+            <th class="c" style="width:92px">Status</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Built by fieldwork.js → buildTable() -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="confirmFieldwork()">
+        ✔&nbsp; Confirm Fieldwork Selection
+      </button>
+      <button class="btn btn-gold" onclick="openFeeModal()">
+        💳&nbsp; Pay Fieldwork Fee — KES 2,000
+      </button>
+      <span id="fee-ok-badge" class="badge badge-success hidden">
+        <span class="dot dot-success"></span>Fieldwork Fee Paid ✔
+      </span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 2 — LICENCE PERSONAL DETAILS
+  ═══════════════════════════════════════ -->
+  <div class="section-card" id="license-section">
+
+    <div class="nita-header">
+      <div class="nita-logo">LICENCE</div>
+      <div class="nita-subtitle" style="color:rgba(255,255,255,.8);font-size:12px;margin-top:4px;">
+        Personal Details &amp; Licence Application — KES 500 Required
+      </div>
+    </div>
+
+    <div class="nita-body" id="license-body">
+
+      <!-- Auto-filled read-only fields from MDS store -->
+      <div class="nita-notice">
+        📋 &nbsp;Fields marked <strong>auto-filled</strong> are pulled from your learner profile.
+        Please verify they are correct before proceeding. A <strong>Licence Fee of KES 500</strong>
+        must be paid to confirm this section.
+      </div>
+
+      <div class="nita-profile-grid">
+
+        <!-- Row 1: Full Name + ID -->
+        <div class="nita-field-group">
+          <label class="nita-field-label">Full Name <span class="auto-tag">auto-filled</span></label>
+          <span class="nita-field-val" id="nita-name">—</span>
+        </div>
+        <div class="nita-field-group">
+          <label class="nita-field-label">ID / Passport No. <span class="auto-tag">auto-filled</span></label>
+          <span class="nita-field-val" id="nita-id">—</span>
+        </div>
+
+        <!-- Row 2: Reg No + Course -->
+        <div class="nita-field-group">
+          <label class="nita-field-label">Registration No. <span class="auto-tag">auto-filled</span></label>
+          <span class="nita-field-val" id="nita-reg">—</span>
+        </div>
+        <div class="nita-field-group">
+          <label class="nita-field-label">Course / Driving Code <span class="auto-tag">auto-filled</span></label>
+          <span class="nita-field-val" id="nita-course">—</span>
+        </div>
+
+        <!-- Row 3: Email + Phone -->
+        <div class="nita-field-group">
+          <label class="nita-field-label">Email Address <span class="auto-tag">auto-filled</span></label>
+          <span class="nita-field-val" id="nita-email">—</span>
+        </div>
+        <div class="nita-field-group">
+          <label class="nita-field-label">Phone / Contact <span class="auto-tag">auto-filled</span></label>
+          <span class="nita-field-val" id="nita-phone">—</span>
+        </div>
+
+        <!-- Row 4: Branch (editable select) + Date of Birth -->
+        <div class="nita-field-group">
+          <label class="nita-field-label">Branch</label>
+          <select class="nita-field-input" id="nita-branch-select">
+            <option value="">— Select Branch —</option>
+            <option value="Main Branch — Nairobi CBD">Main Branch — Nairobi CBD</option>
+            <option value="Westlands Branch">Westlands Branch</option>
+            <option value="Mombasa Road Branch">Mombasa Road Branch</option>
+            <option value="Thika Road Branch">Thika Road Branch</option>
+            <option value="Langata Branch">Langata Branch</option>
+            <option value="Eastlands Branch">Eastlands Branch</option>
+            <option value="Kisumu Branch">Kisumu Branch</option>
+            <option value="Nakuru Branch">Nakuru Branch</option>
+            <option value="Mombasa Branch">Mombasa Branch</option>
+          </select>
+        </div>
+        <div class="nita-field-group">
+          <label class="nita-field-label">Date of Birth</label>
+          <input type="date" class="nita-field-input" id="nita-dob" onchange="checkPersonalDetails()" />
+        </div>
+
+        <!-- Row 5: Nationality + Physical Address -->
+        <div class="nita-field-group">
+          <label class="nita-field-label">Nationality</label>
+          <input type="text" class="nita-field-input" id="nita-nationality" placeholder="e.g. Kenyan" oninput="checkPersonalDetails()" />
+        </div>
+        <div class="nita-field-group">
+          <label class="nita-field-label">Physical Address</label>
+          <input type="text" class="nita-field-input" id="nita-address" placeholder="e.g. 14 Ngong Road, Nairobi" oninput="checkPersonalDetails()" />
+        </div>
+
+        <!-- Row 6: Gender (full width) -->
+        <div class="nita-field-group span2">
+          <label class="nita-field-label">Gender</label>
+          <div class="gender-options">
+            <label class="gender-opt" id="gender-male">
+              <input type="radio" name="nita-gender" value="Male" onchange="checkPersonalDetails()" />
+              <span class="gender-icon">👨</span>
+              <span class="gender-lbl">Male</span>
+            </label>
+            <label class="gender-opt" id="gender-female">
+              <input type="radio" name="nita-gender" value="Female" onchange="checkPersonalDetails()" />
+              <span class="gender-icon">👩</span>
+              <span class="gender-lbl">Female</span>
+            </label>
+            <label class="gender-opt" id="gender-other">
+              <input type="radio" name="nita-gender" value="Prefer not to say" onchange="checkPersonalDetails()" />
+              <span class="gender-icon">⚧</span>
+              <span class="gender-lbl">Prefer not to say</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Row 7: Passport Photo Upload (full width) -->
+        <div class="nita-field-group span2">
+          <label class="nita-field-label">Passport-Sized Photograph</label>
+          <div class="photo-upload-area" id="photo-upload-area" onclick="document.getElementById('photo-file-input').click()">
+            <div class="photo-preview-wrap" id="photo-preview-wrap">
+              <div class="photo-placeholder" id="photo-placeholder">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span>Click to upload passport photo</span>
+                <small>JPG, PNG · Max 2MB · Face clearly visible</small>
+              </div>
+              <img id="photo-preview-img" class="photo-preview-img hidden" alt="Passport photo preview" />
+            </div>
+            <input type="file" id="photo-file-input" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="handlePhotoUpload(event)" />
+          </div>
+          <div style="display:flex;gap:8px;margin-top:6px;align-items:center">
+            <span id="photo-status-text" style="font-size:11px;color:var(--muted);">No photo uploaded yet.</span>
+            <button id="photo-remove-btn" class="btn btn-outline" style="font-size:10px;padding:3px 10px;display:none" onclick="removePhoto()">Remove</button>
+          </div>
+        </div>
+
+      </div><!-- /nita-profile-grid -->
+
+      <hr class="nita-divider" />
+
+      <!-- Consent + Licence Fee Payment -->
+      <div class="nita-agree-block">
+        <label class="nita-check-row">
+          <input type="checkbox" id="agree-data" onchange="checkNitaReady()" />
+          <span>I confirm that all personal information entered above is accurate and I consent to its use for Metro Driving School fieldwork and licence administration purposes.</span>
+        </label>
+        <label class="nita-check-row">
+          <input type="checkbox" id="agree-conduct" onchange="checkNitaReady()" />
+          <span>I understand that a <strong>Licence Fee of KES 500</strong> is required and must be paid to proceed with the final fieldwork registration.</span>
+        </label>
+      </div>
+
+      <!-- Licence Fee Pay button -->
+      <div class="mt14" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-gold" id="btn-pay-licence" onclick="openLicenceFeeModal()" disabled>
+          🪙&nbsp; Pay Licence Fee — KES 500
+        </button>
+        <span id="licence-fee-ok-badge" class="badge badge-success hidden">
+          <span class="dot dot-success"></span>Licence Fee Paid ✔
+        </span>
+      </div>
+
+      <!-- Agree notice -->
+      <div class="nita-agree-notice hidden" id="nita-agree-notice">
+        ✅ Personal details confirmed — please pay the <strong>Licence Fee (KES 500)</strong> to proceed.
+      </div>
+      <div class="nita-agree-notice hidden" id="nita-complete-notice" style="background:var(--green-lt);border-color:#8ecdb0;color:var(--green);">
+        ✅ Licence details complete &amp; fee paid — proceed to <strong>Final Registration</strong> below.
+      </div>
+
+    </div><!-- /license-body -->
+  </div><!-- /license-section -->
+
+  <!-- ══════════════════════════════════════
+       SECTION 3 — FINAL REGISTRATION
+  ═══════════════════════════════════════ -->
+  <div class="final-card">
+    <div class="final-head">
+      <h2>FIELDWORK REGISTRATION</h2>
+      <p>Activate your registration — confirmation code sent to your contact</p>
+    </div>
+
+    <div class="final-body">
+
+      <div class="lock-notice" id="final-lock-notice">
+        🔒 &nbsp;Complete all steps — Fieldwork confirmed, Fieldwork fee paid, and Licence details + fee —
+        to activate this registration.
+      </div>
+
+      <div class="section-label">Receive confirmation code via</div>
+      <div class="notif-choice">
+        <div class="notif-opt" onclick="selectNotif('sms')" id="notif-sms">
+          <div class="notif-opt-icon">📲</div>
+          <div class="notif-label">SMS</div>
+        </div>
+        <div class="notif-opt" onclick="selectNotif('email')" id="notif-email">
+          <div class="notif-opt-icon">📧</div>
+          <div class="notif-label">Email</div>
+        </div>
+      </div>
+
+      <div class="contact-display" id="contact-display">
+        <div class="contact-display-label" id="contact-display-label"></div>
+        <div class="contact-display-value" id="contact-display-value"></div>
+      </div>
+
+      <div id="reg-status" class="status-msg"></div>
+
+      <!-- Register + Download buttons side by side -->
+      <div class="mt14 final-btn-row">
+        <button class="btn btn-green" id="btn-register" onclick="finalRegister()" disabled>
+          🎓&nbsp; Register for Fieldwork
+        </button>
+        <button class="btn btn-download" id="btn-download" onclick="openDownloadModal()" disabled title="Register first to enable download">
+          ⬇&nbsp; Download Registration Form
+        </button>
+      </div>
+
+    </div><!-- /final-body -->
+  </div><!-- /final-card -->
+
+</div><!-- /shell -->
+
+<!-- ══════════════════════════════════════
+     FIELDWORK FEE PAYMENT MODAL (KES 2,000)
+═══════════════════════════════════════ -->
+<div class="modal-wrap" id="fee-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Pay Fieldwork Fee — KES 2,000</h3>
+      <button class="modal-close" onclick="closeFeeModal()" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="pay-methods">
+        <div class="pay-method" onclick="selectFeePay('mpesa')" id="fee-mpesa-opt">
+          <div class="pay-method-icon">📱</div>
+          <div class="pay-method-name">M-Pesa STK Push</div>
+        </div>
+        <div class="pay-method" onclick="selectFeePay('bank')" id="fee-bank-opt">
+          <div class="pay-method-icon">🏦</div>
+          <div class="pay-method-name">Bank / Paybill</div>
+        </div>
+      </div>
+
+      <div id="fee-mpesa-area" style="display:none">
+        <div class="fg">
+          <label>Safaricom Number</label>
+          <input type="tel" id="fee-mpesa-no" placeholder="e.g. 0712 345 678" maxlength="13"/>
+        </div>
+      </div>
+
+      <div id="fee-bank-area" style="display:none">
+        <div class="fg">
+          <label>Bank Payment Reference</label>
+          <input type="text" id="fee-bank-ref" placeholder="Your payment reference"/>
+        </div>
+        <div class="pay-hint">
+          Paybill: <strong>522522</strong> &nbsp;|&nbsp; Account: <strong>FW2000</strong>
+        </div>
+      </div>
+
+      <div id="fee-status" class="status-msg"></div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeFeeModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="payFee()" id="btn-pay-fee">Pay Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     LICENCE FEE PAYMENT MODAL (KES 500)
+═══════════════════════════════════════ -->
+<div class="modal-wrap" id="licence-fee-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Pay Licence Fee — KES 500</h3>
+      <button class="modal-close" onclick="closeLicenceFeeModal()" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.7;">
+        This fee covers your <strong>Driving Licence application processing</strong> and is required to
+        complete your fieldwork registration.
+      </div>
+      <div class="pay-methods">
+        <div class="pay-method" onclick="selectLicenceFeePay('mpesa')" id="lf-mpesa-opt">
+          <div class="pay-method-icon">📱</div>
+          <div class="pay-method-name">M-Pesa STK Push</div>
+        </div>
+        <div class="pay-method" onclick="selectLicenceFeePay('bank')" id="lf-bank-opt">
+          <div class="pay-method-icon">🏦</div>
+          <div class="pay-method-name">Bank / Paybill</div>
+        </div>
+      </div>
+
+      <div id="lf-mpesa-area" style="display:none">
+        <div class="fg">
+          <label>Safaricom Number</label>
+          <input type="tel" id="lf-mpesa-no" placeholder="e.g. 0712 345 678" maxlength="13"/>
+        </div>
+      </div>
+
+      <div id="lf-bank-area" style="display:none">
+        <div class="fg">
+          <label>Bank Payment Reference</label>
+          <input type="text" id="lf-bank-ref" placeholder="Your payment reference"/>
+        </div>
+        <div class="pay-hint">
+          Paybill: <strong>522522</strong> &nbsp;|&nbsp; Account: <strong>LIC500</strong>
+        </div>
+      </div>
+
+      <div id="lf-status" class="status-msg"></div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeLicenceFeeModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="payLicenceFee()" id="btn-pay-lf">Pay Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     DOWNLOAD GATE MODAL
+     Code sent via SMS/email; entered here to unlock download
+═══════════════════════════════════════ -->
+<div class="modal-wrap" id="download-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Download Registration Form</h3>
+      <button class="modal-close" onclick="closeDownloadModal()" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.7;">
+        Your confirmation code was sent to your registered <strong>email / phone number</strong> after registration.
+        Enter it below to unlock and print your fieldwork registration document.
+      </div>
+      <div class="fg">
+        <label>Enter Confirmation Code</label>
+        <input type="text" id="download-code-input" class="nita-field-input" placeholder="6-digit code"
+               maxlength="6" style="letter-spacing:4px;font-size:20px;font-family:'IBM Plex Mono',monospace;text-align:center;"
+               oninput="this.value=this.value.replace(/\D/g,'')"/>
+      </div>
+      <div id="download-code-status" class="status-msg" style="margin-top:10px;"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeDownloadModal()">Cancel</button>
+      <button class="btn btn-green" onclick="verifyCodeAndPrint()">Unlock &amp; Download</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PRINTABLE REGISTRATION FORM (hidden)
+═══════════════════════════════════════ -->
+<div id="print-area" class="print-only">
+  <div class="print-header">
+    <div class="print-logo">METRO DRIVING SCHOOL</div>
+    <div class="print-sub">Excellence on Every Road</div>
+    <div class="print-title">FIELDWORK REGISTRATION FORM</div>
+    <div class="print-reg-no">Reg No: <span id="print-reg-no">—</span> &nbsp;|&nbsp; Academic Year: <span id="print-acad-year">—</span></div>
+  </div>
+
+  <table class="print-table">
+    <tr><th colspan="4" class="print-section-hdr">PERSONAL DETAILS</th></tr>
+    <tr>
+      <td class="print-lbl">Full Name</td><td id="p-name">—</td>
+      <td class="print-lbl">ID / Passport No.</td><td id="p-id">—</td>
+    </tr>
+    <tr>
+      <td class="print-lbl">Date of Birth</td><td id="p-dob">—</td>
+      <td class="print-lbl">Gender</td><td id="p-gender">—</td>
+    </tr>
+    <tr>
+      <td class="print-lbl">Nationality</td><td id="p-nationality">—</td>
+      <td class="print-lbl">Phone</td><td id="p-phone">—</td>
+    </tr>
+    <tr>
+      <td class="print-lbl">Email</td><td id="p-email">—</td>
+      <td class="print-lbl">Branch</td><td id="p-branch">—</td>
+    </tr>
+    <tr>
+      <td class="print-lbl">Physical Address</td><td colspan="3" id="p-address">—</td>
+    </tr>
+    <tr>
+      <th colspan="3" class="print-section-hdr">COURSE / REGISTRATION</th>
+      <th class="print-section-hdr" style="text-align:center;">PASSPORT PHOTO</th>
+    </tr>
+    <tr>
+      <td class="print-lbl">Driving Code</td><td id="p-course">—</td>
+      <td class="print-lbl">Reg. No.</td>
+      <td rowspan="3" style="text-align:center;vertical-align:middle;">
+        <div id="p-photo-wrap" style="display:flex;justify-content:center;align-items:center;height:100px;">
+          <img id="p-photo" style="width:90px;height:110px;object-fit:cover;border:1px solid #ccc;" alt="Passport photo" />
+          <div id="p-photo-placeholder" style="width:90px;height:110px;border:1px dashed #ccc;display:flex;align-items:center;justify-content:center;font-size:10px;color:#999;">No Photo</div>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="print-lbl">Academic Year</td><td id="p-year">—</td>
+      <td id="p-regno">—</td>
+    </tr>
+    <tr>
+      <td class="print-lbl">Fieldwork Fee</td><td>KES 2,000 ✔ Paid</td>
+      <td class="print-lbl">Licence Fee</td>
+    </tr>
+    <tr>
+      <td></td><td></td>
+      <td class="print-lbl"></td><td>KES 500 ✔ Paid</td>
+    </tr>
+    <tr><th colspan="4" class="print-section-hdr">FIELDWORK VEHICLE SELECTIONS</th></tr>
+    <tr>
+      <th style="background:#f0ede6;color:#6b6861;font-size:10px;">Vehicle Code</th>
+      <th style="background:#f0ede6;color:#6b6861;font-size:10px;">Plate / Session</th>
+      <th style="background:#f0ede6;color:#6b6861;font-size:10px;">Route</th>
+      <th style="background:#f0ede6;color:#6b6861;font-size:10px;">Tutor</th>
+    </tr>
+    <tbody id="p-fieldwork-rows"></tbody>
+  </table>
+
+  <div class="print-footer">
+    <div style="flex:1">
+      <div class="print-sig-line"></div>
+      <div class="print-sig-lbl">Learner Signature</div>
+    </div>
+    <div style="flex:1;text-align:center">
+      <div class="print-sig-line"></div>
+      <div class="print-sig-lbl">Tutor / Instructor</div>
+    </div>
+    <div style="flex:1;text-align:right">
+      <div class="print-sig-line"></div>
+      <div class="print-sig-lbl">Administration Stamp</div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:9px;color:#999;margin-top:10px;">
+    Metro Driving School · Fieldwork Registration · Printed: <span id="p-print-date">—</span>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="fieldwork.js"></script>
+</body>
+</html>
